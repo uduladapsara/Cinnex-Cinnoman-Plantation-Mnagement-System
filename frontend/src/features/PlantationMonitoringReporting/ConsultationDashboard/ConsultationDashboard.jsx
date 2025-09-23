@@ -203,7 +203,7 @@ const ConsultationDashboard = () => {
         i.plotid,
         i.issueType,
         i.status,
-        responses.filter((r) => r.issueId._id === i._id).length,
+        responses.filter((r) => r.issueId && r.issueId._id === i._id).length,
       ]),
       "ConsultationDashboardReport.pdf"
     );
@@ -571,7 +571,7 @@ const ConsultationDashboard = () => {
             {/* Issues Grid */}
             <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {filteredIssues.map((issue) => {
-                const issueResponses = responses.filter((r) => r.issueId._id === issue._id);
+                const issueResponses = responses.filter((r) => r.issueId && r.issueId._id === issue._id);
                 const supportResponses = issueResponses.filter((r) => r.respondedBy !== currentUserId && currentUserRole === "consultation");
                 const ownResponses = issueResponses.filter((r) => r.respondedBy === currentUserId || currentUserRole === "support");
                 const isExpanded = expandedIssue === issue._id;

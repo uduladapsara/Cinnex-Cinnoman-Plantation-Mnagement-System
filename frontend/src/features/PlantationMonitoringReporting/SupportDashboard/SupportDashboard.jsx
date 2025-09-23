@@ -126,7 +126,7 @@ const SupportDashboard = () => {
         i.plotid,
         i.issueType,
         i.status,
-        responses.filter((r) => r.issueId._id === i._id).length,
+        responses.filter((r) => r.issueId && r.issueId._id === i._id).length,
       ]),
       "SupportDashboardReport.pdf"
     );
@@ -149,7 +149,7 @@ const SupportDashboard = () => {
     return i.issueType === issueTypeFilter;
   }).filter((i) => {
     if (responseFilter === "all") return true;
-    const issueResponses = responses.filter((r) => r.issueId._id === i._id);
+    const issueResponses = responses.filter((r) => r.issueId && r.issueId._id === i._id);
     if (responseFilter === "has-responses") return issueResponses.length > 0;
     if (responseFilter === "no-responses") return issueResponses.length === 0;
     return true;
@@ -448,7 +448,7 @@ const SupportDashboard = () => {
         {/* Issues Grid */}
         <div className="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
           {filteredIssues.map((issue) => {
-            const issueResponses = responses.filter((r) => r.issueId._id === issue._id);
+            const issueResponses = responses.filter((r) => r.issueId && r.issueId._id === issue._id);
             const isExpanded = expandedIssue === issue._id;
 
             return (
