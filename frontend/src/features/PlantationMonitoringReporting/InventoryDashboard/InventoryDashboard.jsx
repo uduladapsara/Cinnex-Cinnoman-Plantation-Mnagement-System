@@ -7,7 +7,7 @@ import {
   deleteWithRetry,
 } from "../../../api/retry";
 import http from "../../../api/http";
-import { FaFilePdf, FaPlus, FaEdit, FaTrash, FaSearch, FaBox, FaCheckCircle, FaTimes, FaExclamationTriangle, FaSignOutAlt, FaComments, FaUserMd, FaReply, FaSave, FaSeedling, FaEye } from "react-icons/fa";
+import { FaFilePdf, FaPlus, FaEdit, FaTrash, FaSearch, FaBox, FaCheckCircle, FaTimes, FaExclamationTriangle, FaSignOutAlt, FaComments, FaUserMd, FaReply, FaSave, FaSeedling, FaEye, FaCheck, FaShoppingCart } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 const InventoryDashboard = () => {
@@ -21,6 +21,7 @@ const InventoryDashboard = () => {
     quantity: "",
     unit: "kg",
     category: "resource",
+    price: "",
     description: "",
     supplier: "",
     reorderLevel: "",
@@ -53,21 +54,12 @@ const InventoryDashboard = () => {
   const [issues, setIssues] = useState([]);
   const [responses, setResponses] = useState([]);
   const [allocatedInventory, setAllocatedInventory] = useState({}); // Track allocated inventory per response
-  const [isCreateConsultationModalOpen, setCreateConsultationModalOpen] = useState(false);
-  const [consultationFormData, setConsultationFormData] = useState({
-    plantIssueid: "",
-    plotid: "",
-    issueType: "Pest",
-    description: "",
-  });
-  const [consultationErrors, setConsultationErrors] = useState({});
   const [isSubmitResponseModalOpen, setSubmitResponseModalOpen] = useState(false);
   const [selectedIssueForResponse, setSelectedIssueForResponse] = useState(null);
   const [responseFormData, setResponseFormData] = useState({
     responseText: "",
   });
   const [responseErrors, setResponseErrors] = useState({});
-  const [isSubmittingConsultation, setIsSubmittingConsultation] = useState(false);
   const [isSubmittingResponse, setIsSubmittingResponse] = useState(false);
 
   // New state for allocate to response functionality
@@ -179,6 +171,7 @@ const InventoryDashboard = () => {
       quantity: "",
       unit: "kg",
       category: "resource",
+      price: "",
       description: "",
       supplier: "",
       reorderLevel: "",
@@ -201,6 +194,7 @@ const InventoryDashboard = () => {
       quantity: item.quantity,
       unit: item.unit,
       category: item.category,
+      price: item.price || "",
       description: item.description || "",
       supplier: item.supplier || "",
       reorderLevel: item.reorderLevel || "",
@@ -213,97 +207,208 @@ const InventoryDashboard = () => {
   const handleSaveItem = async () => {
     const newErrors = {};
 
-    // Item Name Validation
+    // Item Name Validation - Enhanced
     if (!formData.name.trim()) {
       newErrors.name = "⚠️ Item name is required";
     } else if (formData.name.trim().length < 2) {
       newErrors.name = "⚠️ Item name must be at least 2 characters long";
     } else if (formData.name.trim().length > 100) {
       newErrors.name = "⚠️ Item name cannot exceed 100 characters";
-    } else if (!/^[a-zA-Z0-9\s\-&()]+$/.test(formData.name.trim())) {
-      newErrors.name = "⚠️ Item name can only contain letters, numbers, spaces, hyphens, ampersands, and parentheses";
+    } else if (!/^[a-zA-Z0-9\s\-&().,]+$/.test(formData.name.trim())) {
+      newErrors.name = "⚠️ Item name can only contain letters, numbers, spaces, hyphens, ampersands, parentheses, periods, and commas";
+    } else if (/^\d+$/.test(formData.name.trim())) {
+      newErrors.name = "⚠️ Item name cannot be only numbers";
+    } else if (formData.name.trim().split(' ').length < 1) {
+      newErrors.name = "⚠️ Item name must contain at least one word";
+    } else if (/^[\s\-&().,]+$/.test(formData.name.trim())) {
+      newErrors.name = "⚠️ Item name cannot contain only special characters";
     }
 
-    // Quantity Validation
+    // Quantity Validation - Enhanced
     if (!formData.quantity || formData.quantity === "") {
       newErrors.quantity = "⚠️ Quantity is required";
     } else if (isNaN(formData.quantity) || formData.quantity <= 0) {
-      newErrors.quantity = "⚠️ Quantity must be a positive number";
+      newErrors.quantity = "⚠️ Quantity must be a positive number greater than zero";
     } else if (formData.quantity > 999999) {
-      newErrors.quantity = "⚠️ Quantity cannot exceed 999,999";
+      newErrors.quantity = "⚠️ Quantity cannot exceed 999,999 units";
+    } else if (!/^\d+(\.\d{1,2})?$/.test(formData.quantity.toString())) {
+      newErrors.quantity = "⚠️ Quantity can have at most 2 decimal places";
+    } else if (parseFloat(formData.quantity) < 0.01) {
+      newErrors.quantity = "⚠️ Quantity must be at least 0.01 units";
     }
 
-    // Unit Validation
+    // Unit Validation - Enhanced
     if (!formData.unit) {
       newErrors.unit = "⚠️ Unit is required";
     } else if (!["kg", "liters", "pieces", "boxes", "bags"].includes(formData.unit)) {
-      newErrors.unit = "⚠️ Please select a valid unit";
+      newErrors.unit = "⚠️ Please select a valid unit from the dropdown";
     }
 
-    // Category Validation
+    // Category Validation - Enhanced
     if (!formData.category) {
       newErrors.category = "⚠️ Category is required";
     } else if (!["harvest", "resource", "final product"].includes(formData.category)) {
-      newErrors.category = "⚠️ Please select a valid category";
+      newErrors.category = "⚠️ Please select a valid category from the dropdown";
     }
 
-    // Supplier Validation
+    // Price Validation - Enhanced
+    if (!formData.price || formData.price === "") {
+      newErrors.price = "⚠️ Price is required";
+    } else if (isNaN(formData.price) || formData.price <= 0) {
+      newErrors.price = "⚠️ Price must be a positive number greater than zero";
+    } else if (formData.price > 999999) {
+      newErrors.price = "⚠️ Price cannot exceed $999,999";
+    } else if (!/^\d+(\.\d{1,2})?$/.test(formData.price.toString())) {
+      newErrors.price = "⚠️ Price can have at most 2 decimal places (cents)";
+    } else if (parseFloat(formData.price) < 0.01) {
+      newErrors.price = "⚠️ Price must be at least $0.01";
+    } else if (parseFloat(formData.price) > 10000) {
+      newErrors.price = "⚠️ Price seems unusually high. Please verify the amount";
+    }
+
+    // Supplier Validation - Enhanced
     if (formData.supplier && formData.supplier.trim().length > 0) {
       if (formData.supplier.trim().length < 2) {
         newErrors.supplier = "⚠️ Supplier name must be at least 2 characters long";
       } else if (formData.supplier.trim().length > 100) {
         newErrors.supplier = "⚠️ Supplier name cannot exceed 100 characters";
       } else if (!/^[a-zA-Z0-9\s\-&().,]+$/.test(formData.supplier.trim())) {
-        newErrors.supplier = "⚠️ Supplier name contains invalid characters";
+        newErrors.supplier = "⚠️ Supplier name contains invalid characters. Only letters, numbers, spaces, hyphens, ampersands, parentheses, periods, and commas are allowed";
+      } else if (/^\d+$/.test(formData.supplier.trim())) {
+        newErrors.supplier = "⚠️ Supplier name cannot be only numbers";
+      } else if (/^[\s\-&().,]+$/.test(formData.supplier.trim())) {
+        newErrors.supplier = "⚠️ Supplier name cannot contain only special characters";
       }
     }
 
-    // Reorder Level Validation
+    // Reorder Level Validation - Enhanced
     if (!formData.reorderLevel || formData.reorderLevel === "") {
       newErrors.reorderLevel = "⚠️ Reorder level is required";
     } else if (isNaN(formData.reorderLevel) || formData.reorderLevel < 0) {
       newErrors.reorderLevel = "⚠️ Reorder level cannot be negative";
     } else if (formData.reorderLevel > 999999) {
-      newErrors.reorderLevel = "⚠️ Reorder level cannot exceed 999,999";
+      newErrors.reorderLevel = "⚠️ Reorder level cannot exceed 999,999 units";
+    } else if (!/^\d+(\.\d{1,2})?$/.test(formData.reorderLevel.toString())) {
+      newErrors.reorderLevel = "⚠️ Reorder level can have at most 2 decimal places";
     } else if (formData.quantity && parseFloat(formData.reorderLevel) >= parseFloat(formData.quantity)) {
-      newErrors.reorderLevel = "⚠️ Reorder level should be less than current quantity";
+      newErrors.reorderLevel = "⚠️ Reorder level should be less than current quantity to trigger restocking alerts";
+    } else if (parseFloat(formData.reorderLevel) === 0 && parseFloat(formData.quantity) > 0) {
+      newErrors.reorderLevel = "⚠️ Setting reorder level to 0 means no restocking alerts. Consider setting a positive value";
     }
 
     // Date Validation
-    if (formData.manufactureDate && !/^\d{4}-\d{2}-\d{2}$/.test(formData.manufactureDate)) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayString = today.toISOString().split('T')[0];
+
+    // Manufacture Date Validation
+    if (!formData.manufactureDate) {
+      newErrors.manufactureDate = "⚠️ Manufacture date is required";
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.manufactureDate)) {
       newErrors.manufactureDate = "⚠️ Please enter a valid manufacture date";
+    } else {
+      const manufactureDate = new Date(formData.manufactureDate);
+      manufactureDate.setHours(0, 0, 0, 0);
+
+      if (manufactureDate < today) {
+        newErrors.manufactureDate = "⚠️ Manufacture date cannot be in the past. Please select today or a future date";
+      }
+
+      // Check if manufacture date is not too far in the future (max 2 years)
+      const maxManufactureDate = new Date();
+      maxManufactureDate.setFullYear(maxManufactureDate.getFullYear() + 2);
+      if (manufactureDate > maxManufactureDate) {
+        newErrors.manufactureDate = "⚠️ Manufacture date cannot be more than 2 years from now";
+      }
     }
 
-    if (formData.expireDate && !/^\d{4}-\d{2}-\d{2}$/.test(formData.expireDate)) {
+    // Expire Date Validation
+    if (!formData.expireDate) {
+      newErrors.expireDate = "⚠️ Expire date is required";
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.expireDate)) {
       newErrors.expireDate = "⚠️ Please enter a valid expire date";
+    } else {
+      const expireDate = new Date(formData.expireDate);
+      expireDate.setHours(0, 0, 0, 0);
+
+      if (expireDate < today) {
+        newErrors.expireDate = "⚠️ Expire date cannot be in the past. Please select today or a future date";
+      }
+
+      // Check if expire date is not too far in the future (max 5 years)
+      const maxExpireDate = new Date();
+      maxExpireDate.setFullYear(maxExpireDate.getFullYear() + 5);
+      if (expireDate > maxExpireDate) {
+        newErrors.expireDate = "⚠️ Expire date cannot be more than 5 years from now";
+      }
     }
 
-    if (formData.manufactureDate && formData.expireDate) {
+    // Cross-validation between dates
+    if (formData.manufactureDate && formData.expireDate && !newErrors.manufactureDate && !newErrors.expireDate) {
       const manufactureDate = new Date(formData.manufactureDate);
       const expireDate = new Date(formData.expireDate);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      manufactureDate.setHours(0, 0, 0, 0);
+      expireDate.setHours(0, 0, 0, 0);
 
-      if (manufactureDate > today) {
-        newErrors.manufactureDate = "⚠️ Manufacture date cannot be in the future";
+      // Expire date must be at least 1 day after manufacture date
+      const minExpireDate = new Date(manufactureDate);
+      minExpireDate.setDate(minExpireDate.getDate() + 1);
+
+      if (expireDate < minExpireDate) {
+        newErrors.expireDate = "⚠️ Expire date must be at least 1 day after manufacture date";
       }
 
-      if (expireDate <= manufactureDate) {
-        newErrors.expireDate = "⚠️ Expire date must be after manufacture date";
-      }
+      // Reasonable shelf life check (not more than 3 years between manufacture and expire)
+      const maxShelfLife = new Date(manufactureDate);
+      maxShelfLife.setFullYear(maxShelfLife.getFullYear() + 3);
 
-      // Check if expire date is not too far in the future (max 10 years)
-      const maxExpireDate = new Date();
-      maxExpireDate.setFullYear(maxExpireDate.getFullYear() + 10);
-      if (expireDate > maxExpireDate) {
-        newErrors.expireDate = "⚠️ Expire date cannot be more than 10 years from now";
+      if (expireDate > maxShelfLife) {
+        newErrors.expireDate = "⚠️ Expire date cannot be more than 3 years after manufacture date";
       }
     }
 
-    // Description Validation
+    // Description Validation - Enhanced
     if (formData.description && formData.description.trim().length > 0) {
       if (formData.description.trim().length > 500) {
         newErrors.description = "⚠️ Description cannot exceed 500 characters";
+      } else if (formData.description.trim().length < 10) {
+        newErrors.description = "⚠️ Description should be at least 10 characters for meaningful information";
+      } else if (!/[a-zA-Z]/.test(formData.description.trim())) {
+        newErrors.description = "⚠️ Description must contain at least one letter";
+      } else if (/^\d+$/.test(formData.description.trim())) {
+        newErrors.description = "⚠️ Description cannot be only numbers";
+      } else if (formData.description.trim().split(' ').length < 3) {
+        newErrors.description = "⚠️ Description should contain at least 3 words for proper documentation";
+      }
+    }
+
+    // Business Logic Validations - Enhanced Cross-field Validations
+    if (!newErrors.quantity && !newErrors.price && !newErrors.category) {
+      // High-value item warnings
+      const totalValue = parseFloat(formData.quantity) * parseFloat(formData.price);
+      if (totalValue > 100000) {
+        newErrors.submit = "⚠️ Warning: Total inventory value exceeds $100,000. Please verify the quantities and prices.";
+      } else if (totalValue > 50000) {
+        newErrors.submit = "⚠️ Note: Total inventory value exceeds $50,000. Consider reviewing quantities.";
+      }
+
+      // Category-specific validations
+      if (formData.category === "harvest" && formData.unit !== "kg") {
+        newErrors.unit = "⚠️ Harvest items are typically measured in kilograms (kg)";
+      }
+
+      if (formData.category === "final product" && parseFloat(formData.price) < 1) {
+        newErrors.price = "⚠️ Final products typically have higher price points (at least $1.00)";
+      }
+    }
+
+    // Duplicate Item Check (client-side approximation)
+    if (!newErrors.name && selectedItem === null) {
+      const existingItem = inventory.find(item =>
+        item.name.toLowerCase().trim() === formData.name.toLowerCase().trim()
+      );
+      if (existingItem) {
+        newErrors.name = "⚠️ An item with this name already exists. Consider using a different name or editing the existing item.";
       }
     }
 
@@ -324,6 +429,7 @@ const InventoryDashboard = () => {
         quantity: "",
         unit: "kg",
         category: "resource",
+        price: "",
         description: "",
         supplier: "",
         reorderLevel: "",
@@ -517,66 +623,6 @@ const InventoryDashboard = () => {
     }
   };
 
-  const handleCreateConsultation = async () => {
-    const newErrors = {};
-
-    // Plant Issue ID Validation
-    if (!consultationFormData.plantIssueid.trim()) {
-      newErrors.plantIssueid = "⚠️ Plant Issue ID is required";
-    } else if (consultationFormData.plantIssueid.trim().length < 2) {
-      newErrors.plantIssueid = "⚠️ Plant Issue ID must be at least 2 characters long";
-    } else if (consultationFormData.plantIssueid.trim().length > 50) {
-      newErrors.plantIssueid = "⚠️ Plant Issue ID cannot exceed 50 characters";
-    }
-
-    // Plot ID Validation
-    if (!consultationFormData.plotid || consultationFormData.plotid === "") {
-      newErrors.plotid = "⚠️ Plot ID is required";
-    } else if (isNaN(consultationFormData.plotid) || consultationFormData.plotid <= 0) {
-      newErrors.plotid = "⚠️ Plot ID must be a positive number";
-    }
-
-    // Issue Type Validation
-    if (!consultationFormData.issueType) {
-      newErrors.issueType = "⚠️ Issue Type is required";
-    } else if (!["Pest", "Disease", "Soil Problem", "Water Stress", "Other"].includes(consultationFormData.issueType)) {
-      newErrors.issueType = "⚠️ Please select a valid issue type";
-    }
-
-    // Description Validation
-    if (!consultationFormData.description.trim()) {
-      newErrors.description = "⚠️ Description is required";
-    } else if (consultationFormData.description.trim().length < 10) {
-      newErrors.description = "⚠️ Description must be at least 10 characters long";
-    } else if (consultationFormData.description.trim().length > 500) {
-      newErrors.description = "⚠️ Description cannot exceed 500 characters";
-    }
-
-    setConsultationErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
-
-    setIsSubmittingConsultation(true);
-    try {
-      await postWithRetry("/issues", consultationFormData);
-      await fetchIssues();
-      setCreateConsultationModalOpen(false);
-      setConsultationFormData({
-        plantIssueid: "",
-        plotid: "",
-        issueType: "Pest",
-        description: "",
-      });
-      setConsultationErrors({});
-      setSuccessMessage('Consultation created successfully!');
-      setTimeout(() => setSuccessMessage(''), 3000);
-    } catch (err) {
-      console.error("❌ Error creating consultation:", err.response?.data || err.message);
-      setConsultationErrors({ submit: err.response?.data?.error || "Failed to create consultation" });
-    } finally {
-      setIsSubmittingConsultation(false);
-    }
-  };
-
   const handleSubmitResponse = async () => {
     const newErrors = {};
 
@@ -623,12 +669,13 @@ const InventoryDashboard = () => {
   const handleReport = () => {
     generateReport(
       "Inventory Dashboard Report",
-      ["Item Name", "Category", "Quantity", "Unit", "Status", "Supplier", "Manufacture Date", "Expire Date"],
+      ["Item Name", "Category", "Quantity", "Unit", "Price", "Status", "Supplier", "Manufacture Date", "Expire Date"],
       inventory.map((item) => [
         item.name,
         item.category,
         item.quantity,
         item.unit,
+        `$${parseFloat(item.price || 0).toFixed(2)}`,
         item.status,
         item.supplier,
         item.manufactureDate ? new Date(item.manufactureDate).toLocaleDateString() : 'N/A',
@@ -903,9 +950,73 @@ const InventoryDashboard = () => {
     }
   };
 
-  const handleViewBatch = (batch) => {
-    setSelectedBatch(batch);
-    setIsBatchDetailsModalOpen(true);
+  // Real-time validation helper function
+  const getFieldValidationStatus = (fieldName, value) => {
+    if (!value || value === '') return 'empty';
+
+    switch (fieldName) {
+      case 'name':
+        if (value.trim().length < 2) return 'invalid';
+        if (value.trim().length > 100) return 'invalid';
+        if (!/^[a-zA-Z0-9\s\-&().,]+$/.test(value.trim())) return 'invalid';
+        if (/^\d+$/.test(value.trim())) return 'invalid';
+        if (value.trim().split(' ').length < 1) return 'invalid';
+        if (/^[\s\-&().,]+$/.test(value.trim())) return 'invalid';
+        return 'valid';
+
+      case 'quantity':
+        if (isNaN(value) || value <= 0) return 'invalid';
+        if (value > 999999) return 'invalid';
+        if (!/^\d+(\.\d{1,2})?$/.test(value.toString())) return 'invalid';
+        if (parseFloat(value) < 0.01) return 'invalid';
+        return 'valid';
+
+      case 'price':
+        if (isNaN(value) || value <= 0) return 'invalid';
+        if (value > 999999) return 'invalid';
+        if (!/^\d+(\.\d{1,2})?$/.test(value.toString())) return 'invalid';
+        if (parseFloat(value) < 0.01) return 'invalid';
+        if (parseFloat(value) > 10000) return 'warning';
+        return 'valid';
+
+      case 'reorderLevel':
+        if (isNaN(value) || value < 0) return 'invalid';
+        if (value > 999999) return 'invalid';
+        if (!/^\d+(\.\d{1,2})?$/.test(value.toString())) return 'invalid';
+        return 'valid';
+
+      default:
+        return 'empty';
+    }
+  };
+
+  // Input filtering functions
+  const handleItemNameInput = (e) => {
+    // Allow: letters, spaces, hyphens, ampersands, parentheses, periods, commas
+    const allowedChars = /^[a-zA-Z\s\-&().,]*$/;
+    if (!allowedChars.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Enter' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') {
+      e.preventDefault();
+    }
+  };
+
+  const handleNumericInput = (e) => {
+    // Allow: numbers, decimal point, backspace, delete, tab, enter, arrows
+    const allowedChars = /^[0-9.]*$/;
+    if (!allowedChars.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Enter' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') {
+      e.preventDefault();
+    }
+    // Prevent multiple decimal points
+    if (e.key === '.' && e.target.value.includes('.')) {
+      e.preventDefault();
+    }
+  };
+
+  const handleSupplierInput = (e) => {
+    // Allow: letters, spaces, hyphens, ampersands, parentheses, periods, commas
+    const allowedChars = /^[a-zA-Z\s\-&().,]*$/;
+    if (!allowedChars.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Enter' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') {
+      e.preventDefault();
+    }
   };
 
   return (
@@ -986,13 +1097,6 @@ const InventoryDashboard = () => {
                 <span>Add Item</span>
               </button>
               <button
-                onClick={() => setCreateConsultationModalOpen(true)}
-                className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-amber-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 text-sm sm:text-base"
-              >
-                <FaUserMd className="flex-shrink-0" />
-                <span>Create Consultation</span>
-              </button>
-              <button
                 onClick={handleReport}
                 className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-200 text-sm sm:text-base"
               >
@@ -1035,9 +1139,17 @@ const InventoryDashboard = () => {
                     <span className="text-lg font-bold text-gray-900">{item.quantity} {item.unit}</span>
                   </div>
                   {item.status === 'Low Stock' && (
-                    <div className="flex items-center gap-2 mt-2">
-                      <FaExclamationTriangle className="text-yellow-500" />
-                      <span className="text-sm text-yellow-700">Reorder level: {item.reorderLevel} {item.unit}</span>
+                    <div className="space-y-2 mt-2">
+                      <div className="flex items-center gap-2">
+                        <FaExclamationTriangle className="text-yellow-500" />
+                        <span className="text-sm text-yellow-700">Reorder level: {item.reorderLevel} {item.unit}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <FaShoppingCart className="text-orange-500" />
+                        <span className="text-sm text-orange-700">
+                          Recommended order: {Math.max(0, parseFloat(item.reorderLevel) - parseFloat(item.quantity) + 5)} {item.unit} (includes 5-unit buffer)
+                        </span>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1047,25 +1159,30 @@ const InventoryDashboard = () => {
                   <p className="text-gray-700 mb-4 line-clamp-2 text-sm">{item.description}</p>
                 )}
 
-                {/* Dates */}
-                {(item.manufactureDate || item.expireDate) && (
-                  <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
-                    {item.manufactureDate && (
-                      <div className="flex items-center gap-1">
-                        <span className="font-medium">Mfg:</span>
-                        <span>{new Date(item.manufactureDate).toLocaleDateString()}</span>
-                      </div>
-                    )}
-                    {item.expireDate && (
-                      <div className="flex items-center gap-1">
-                        <span className="font-medium">Exp:</span>
-                        <span className={new Date(item.expireDate) < new Date() ? 'text-red-600 font-semibold' : ''}>
-                          {new Date(item.expireDate).toLocaleDateString()}
-                        </span>
-                      </div>
-                    )}
+                {/* Manufacture and Expire Dates */}
+                <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-blue-600 text-xs font-semibold">📅 Manufacture Date</span>
+                    </div>
+                    <div className="text-sm font-medium text-blue-800">
+                      {item.manufactureDate ? new Date(item.manufactureDate).toLocaleDateString() : 'Not specified'}
+                    </div>
                   </div>
-                )}
+                  <div className={`border rounded-lg p-3 ${item.expireDate && new Date(item.expireDate) < new Date() ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`}>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`text-xs font-semibold ${item.expireDate && new Date(item.expireDate) < new Date() ? 'text-red-600' : 'text-green-600'}`}>
+                        ⏰ Expire Date
+                      </span>
+                    </div>
+                    <div className={`text-sm font-medium ${item.expireDate && new Date(item.expireDate) < new Date() ? 'text-red-800' : 'text-green-800'}`}>
+                      {item.expireDate ? new Date(item.expireDate).toLocaleDateString() : 'Not specified'}
+                      {item.expireDate && new Date(item.expireDate) < new Date() && (
+                        <span className="ml-2 text-xs text-red-600 font-bold">(EXPIRED)</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
 
                 {/* Actions */}
                 <div className="flex flex-col gap-2">
@@ -1718,138 +1835,6 @@ const InventoryDashboard = () => {
           </div>
         )}
 
-        {/* Create Consultation Modal */}
-        {isCreateConsultationModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-8 shadow-2xl border border-amber-100 transform transition-all duration-300 scale-100 animate-in fade-in-0 zoom-in-95 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center gap-3 mb-4 sm:mb-6">
-                <div className="p-2 sm:p-3 bg-amber-100 rounded-full flex-shrink-0">
-                  <FaUserMd className="text-amber-600 text-lg sm:text-xl" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-lg sm:text-2xl font-bold text-gray-900 truncate">
-                    Create New Consultation
-                  </h2>
-                  <p className="text-gray-600 text-sm">Report a plantation issue for expert consultation</p>
-                </div>
-              </div>
-
-              <div className="space-y-4 sm:space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Plant Issue ID *
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm transition-all duration-200 text-sm sm:text-base"
-                    placeholder="Enter plant issue ID"
-                    value={consultationFormData.plantIssueid}
-                    onChange={(e) => setConsultationFormData({ ...consultationFormData, plantIssueid: e.target.value })}
-                  />
-                  {consultationErrors.plantIssueid && (
-                    <p className="text-red-600 text-sm mt-1">{consultationErrors.plantIssueid}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Plot ID *
-                  </label>
-                  <input
-                    type="number"
-                    min="1"
-                    className="w-full px-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm transition-all duration-200 text-sm sm:text-base"
-                    placeholder="Enter plot ID"
-                    value={consultationFormData.plotid}
-                    onChange={(e) => setConsultationFormData({ ...consultationFormData, plotid: e.target.value })}
-                  />
-                  {consultationErrors.plotid && (
-                    <p className="text-red-600 text-sm mt-1">{consultationErrors.plotid}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Issue Type
-                  </label>
-                  <select
-                    className="w-full px-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm transition-all duration-200 text-sm sm:text-base"
-                    value={consultationFormData.issueType}
-                    onChange={(e) => setConsultationFormData({ ...consultationFormData, issueType: e.target.value })}
-                  >
-                    <option value="Pest">Pest</option>
-                    <option value="Disease">Disease</option>
-                    <option value="Soil Problem">Soil Problem</option>
-                    <option value="Water Stress">Water Stress</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  {consultationErrors.issueType && (
-                    <p className="text-red-600 text-sm mt-1">{consultationErrors.issueType}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Description *
-                  </label>
-                  <textarea
-                    className="w-full px-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none shadow-sm transition-all duration-200 text-sm sm:text-base"
-                    placeholder="Describe the plantation issue in detail..."
-                    value={consultationFormData.description}
-                    onChange={(e) => setConsultationFormData({ ...consultationFormData, description: e.target.value })}
-                    rows={4}
-                    maxLength={500}
-                  />
-                  <div className="flex justify-between mt-2">
-                    <div className="text-xs text-gray-500">
-                      {consultationFormData.description.length}/500 characters
-                    </div>
-                  </div>
-                  {consultationErrors.description && (
-                    <p className="text-red-600 text-sm mt-1">{consultationErrors.description}</p>
-                  )}
-                </div>
-              </div>
-
-              {consultationErrors.submit && (
-                <div className="mt-4 p-3 sm:p-4 bg-red-50 border border-red-200 rounded-xl">
-                  <div className="flex items-center gap-2">
-                    <FaTimes className="text-red-600 text-sm flex-shrink-0" />
-                    <p className="text-red-700 text-sm font-medium">{consultationErrors.submit}</p>
-                  </div>
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-3 mt-6 sm:mt-8">
-                <button
-                  onClick={() => setCreateConsultationModalOpen(false)}
-                  disabled={isSubmittingConsultation}
-                  className="flex-1 px-4 sm:px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleCreateConsultation}
-                  disabled={isSubmittingConsultation}
-                  className="flex-1 px-4 sm:px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-amber-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm sm:text-base"
-                >
-                  {isSubmittingConsultation ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                      Creating...
-                    </>
-                  ) : (
-                    <>
-                      <FaPlus className="text-sm" />
-                      Create Consultation
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Submit Response Modal */}
         {isSubmitResponseModalOpen && selectedIssueForResponse && (
           <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50">
@@ -2246,15 +2231,15 @@ const InventoryDashboard = () => {
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black opacity-30"></div>
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden max-w-3xl w-full z-10">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden max-w-2xl w-full z-10">
               {/* Modal Header */}
-              <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-4 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-semibold text-white">
+              <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-3 sm:p-4">
+                <h3 className="text-base sm:text-lg font-semibold text-white">
                   {selectedItem ? "Edit Inventory Item" : "Add New Inventory Item"}
                 </h3>
                 <button
                   onClick={() => setModalOpen(false)}
-                  className="absolute top-4 right-4 text-white"
+                  className="absolute top-3 right-3 text-white"
                   title="Close"
                 >
                   <FaTimes />
@@ -2262,46 +2247,102 @@ const InventoryDashboard = () => {
               </div>
 
               {/* Modal Content */}
-              <div className="p-4 sm:p-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-3 sm:p-4">
+                {/* Validation Summary */}
+                {errors.submit && (
+                  <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <FaExclamationTriangle className="text-yellow-600 text-sm flex-shrink-0" />
+                      <p className="text-yellow-800 text-sm font-medium">{errors.submit}</p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Item Name
+                      Item Name *
                     </label>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onKeyDown={handleItemNameInput}
+                        className={`w-full p-2 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm pr-8 ${
+                          errors.name ? 'border-red-300' :
+                          getFieldValidationStatus('name', formData.name) === 'valid' ? 'border-green-300' :
+                          'border-gray-300'
+                        }`}
+                        placeholder="Enter item name (e.g., Organic Cinnamon Bark)"
+                        maxLength="100"
+                        required
+                      />
+                      {formData.name && (
+                        <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                          {errors.name ? (
+                            <FaTimes className="text-red-500 text-xs" />
+                          ) : getFieldValidationStatus('name', formData.name) === 'valid' ? (
+                            <FaCheck className="text-green-500 text-xs" />
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
                     {errors.name && (
                       <p className="mt-1 text-xs text-red-600">{errors.name}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Quantity
+                      Quantity *
                     </label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={formData.quantity}
-                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                    />
+                    <div className="relative">
+                      <input
+                        type="number"
+                        min="0.01"
+                        max="999999"
+                        step="0.01"
+                        value={formData.quantity}
+                        onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                        onKeyDown={handleNumericInput}
+                        className={`w-full p-2 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm pr-8 ${
+                          errors.quantity ? 'border-red-300' :
+                          getFieldValidationStatus('quantity', formData.quantity) === 'valid' ? 'border-green-300' :
+                          'border-gray-300'
+                        }`}
+                        placeholder="0.00"
+                        required
+                      />
+                      {formData.quantity && (
+                        <div className="absolute right-8 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">
+                          {formData.unit || 'units'}
+                        </div>
+                      )}
+                      {formData.quantity && (
+                        <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                          {errors.quantity ? (
+                            <FaTimes className="text-red-500 text-xs" />
+                          ) : getFieldValidationStatus('quantity', formData.quantity) === 'valid' ? (
+                            <FaCheck className="text-green-500 text-xs" />
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
                     {errors.quantity && (
                       <p className="mt-1 text-xs text-red-600">{errors.quantity}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Unit
+                      Unit *
                     </label>
                     <select
                       value={formData.unit}
                       onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
+                      required
                     >
+                      <option value="">Select unit</option>
                       <option value="kg">Kilograms (kg)</option>
                       <option value="liters">Liters</option>
                       <option value="pieces">Pieces</option>
@@ -2314,13 +2355,15 @@ const InventoryDashboard = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Category
+                      Category *
                     </label>
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
+                      required
                     >
+                      <option value="">Select category</option>
                       <option value="harvest">Harvest</option>
                       <option value="resource">Resource</option>
                       <option value="final product">Final Product</option>
@@ -2331,13 +2374,54 @@ const InventoryDashboard = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Price *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="number"
+                        min="0.01"
+                        max="999999"
+                        step="0.01"
+                        value={formData.price}
+                        onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                        onKeyDown={handleNumericInput}
+                        className={`w-full p-2 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent pr-12 text-sm ${
+                          errors.price ? 'border-red-300' :
+                          getFieldValidationStatus('price', formData.price) === 'valid' ? 'border-green-300' :
+                          'border-gray-300'
+                        }`}
+                        placeholder="0.00"
+                        required
+                      />
+                      <span className="absolute right-8 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">
+                        $
+                      </span>
+                      {formData.price && (
+                        <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                          {errors.price ? (
+                            <FaTimes className="text-red-500 text-xs" />
+                          ) : getFieldValidationStatus('price', formData.price) === 'valid' ? (
+                            <FaCheck className="text-green-500 text-xs" />
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                    {errors.price && (
+                      <p className="mt-1 text-xs text-red-600">{errors.price}</p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
                       Supplier
                     </label>
                     <input
                       type="text"
                       value={formData.supplier}
                       onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      onKeyDown={handleSupplierInput}
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
+                      placeholder="Enter supplier name (optional)"
+                      maxLength="100"
                     />
                     {errors.supplier && (
                       <p className="mt-1 text-xs text-red-600">{errors.supplier}</p>
@@ -2345,28 +2429,49 @@ const InventoryDashboard = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Reorder Level
+                      Reorder Level *
                     </label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={formData.reorderLevel}
-                      onChange={(e) => setFormData({ ...formData, reorderLevel: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                    />
+                    <div className="relative">
+                      <input
+                        type="number"
+                        min="0"
+                        max="999999"
+                        step="0.01"
+                        value={formData.reorderLevel}
+                        onChange={(e) => setFormData({ ...formData, reorderLevel: e.target.value })}
+                        onKeyDown={handleNumericInput}
+                        className={`w-full p-2 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm pr-8 ${
+                          errors.reorderLevel ? 'border-red-300' :
+                          getFieldValidationStatus('reorderLevel', formData.reorderLevel) === 'valid' ? 'border-green-300' :
+                          'border-gray-300'
+                        }`}
+                        placeholder="0.00"
+                        required
+                      />
+                      {formData.reorderLevel && (
+                        <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                          {errors.reorderLevel ? (
+                            <FaTimes className="text-red-500 text-xs" />
+                          ) : getFieldValidationStatus('reorderLevel', formData.reorderLevel) === 'valid' ? (
+                            <FaCheck className="text-green-500 text-xs" />
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
                     {errors.reorderLevel && (
                       <p className="mt-1 text-xs text-red-600">{errors.reorderLevel}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Manufacture Date
+                      Manufacture Date *
                     </label>
                     <input
                       type="date"
+                      min={new Date().toISOString().split('T')[0]}
                       value={formData.manufactureDate}
                       onChange={(e) => setFormData({ ...formData, manufactureDate: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
                     />
                     {errors.manufactureDate && (
                       <p className="mt-1 text-xs text-red-600">{errors.manufactureDate}</p>
@@ -2374,13 +2479,14 @@ const InventoryDashboard = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Expire Date
+                      Expire Date *
                     </label>
                     <input
                       type="date"
+                      min={new Date().toISOString().split('T')[0]}
                       value={formData.expireDate}
                       onChange={(e) => setFormData({ ...formData, expireDate: e.target.value })}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
                     />
                     {errors.expireDate && (
                       <p className="mt-1 text-xs text-red-600">{errors.expireDate}</p>
@@ -2389,16 +2495,28 @@ const InventoryDashboard = () => {
                 </div>
 
                 {/* Description */}
-                <div className="mb-4">
+                <div className="mb-3">
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Description
                   </label>
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none text-sm"
                     rows="3"
+                    maxLength="500"
+                    placeholder="Describe the inventory item, its quality, origin, or special characteristics (optional but recommended)"
                   ></textarea>
+                  <div className="flex justify-between mt-1">
+                    <div className="text-xs text-gray-500">
+                      {formData.description.length}/500 characters
+                    </div>
+                    {formData.description.trim().split(' ').filter(word => word.length > 0).length > 0 && (
+                      <div className="text-xs text-gray-500">
+                        {formData.description.trim().split(' ').filter(word => word.length > 0).length} words
+                      </div>
+                    )}
+                  </div>
                   {errors.description && (
                     <p className="mt-1 text-xs text-red-600">{errors.description}</p>
                   )}
@@ -2406,20 +2524,20 @@ const InventoryDashboard = () => {
               </div>
 
               {/* Modal Footer */}
-              <div className="flex justify-end gap-2 mt-4">
+              <div className="flex justify-end gap-2 p-3">
                 <button
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium shadow-sm hover:bg-gray-200 transition-all duration-200"
+                  className="px-3 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium shadow-sm hover:bg-gray-200 transition-all duration-200 text-sm"
                 >
                   Close
                 </button>
                 <button
                   onClick={handleSaveItem}
-                  className="px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg font-medium shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-200"
+                  className="px-3 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg font-medium shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-200 text-sm"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center gap-2">
-                      <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4zm16 0a8 8 0 01-8 8v-8h8z"></path>
                       </svg>
@@ -2429,6 +2547,42 @@ const InventoryDashboard = () => {
                     "Save Item"
                   )}
                 </button>
+              </div>
+
+              {/* Form Completion Indicator */}
+              <div className="px-3 pb-3">
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>Form Completion</span>
+                  <span>
+                    {[
+                      formData.name?.trim(),
+                      formData.quantity,
+                      formData.unit,
+                      formData.category,
+                      formData.price,
+                      formData.reorderLevel,
+                      formData.manufactureDate,
+                      formData.expireDate
+                    ].filter(Boolean).length}/8 required fields
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-1 mt-1">
+                  <div
+                    className="bg-gradient-to-r from-orange-500 to-orange-600 h-1 rounded-full transition-all duration-300"
+                    style={{
+                      width: `${([
+                        formData.name?.trim(),
+                        formData.quantity,
+                        formData.unit,
+                        formData.category,
+                        formData.price,
+                        formData.reorderLevel,
+                        formData.manufactureDate,
+                        formData.expireDate
+                      ].filter(Boolean).length / 8) * 100}%`
+                    }}
+                  ></div>
+                </div>
               </div>
             </div>
           </div>

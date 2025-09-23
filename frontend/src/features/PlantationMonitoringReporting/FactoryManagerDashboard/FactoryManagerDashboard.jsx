@@ -253,6 +253,14 @@ const FactoryManagerDashboard = () => {
       alert('Please enter a delivery name');
       return;
     }
+
+    // Validate delivery name - only letters and spaces allowed
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    if (!nameRegex.test(deliveryName.trim())) {
+      alert('Delivery person name can only contain letters and spaces. No numbers or symbols allowed.');
+      return;
+    }
+
     try {
       setIsSubmittingDelivery(true);
       await http.put(`/orders/${orderForDelivery._id}/delivery`, { deliveryAssignee: deliveryName.trim() });
@@ -291,9 +299,11 @@ const FactoryManagerDashboard = () => {
 
   const filteredHarvestBatches = harvestBatches.filter(
     (batch) =>
-      batch.harvestId?.toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
-      batch.farmerId?.toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
-      batch.plotid?.toString().includes(harvestBatchesSearch)
+      String(batch.harvestId || '').toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
+      String(batch.farmerId || '').toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
+      String(batch.plotid || '').toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
+      new Date(batch.harvestDate).toLocaleDateString().toLowerCase().includes(harvestBatchesSearch.toLowerCase()) ||
+      String(batch.weightKg || '').toLowerCase().includes(harvestBatchesSearch.toLowerCase())
   );
 
   const handleReport = () => {
@@ -721,7 +731,14 @@ const FactoryManagerDashboard = () => {
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">Delivery person name</label>
-                <input value={deliveryName} onChange={(e) => setDeliveryName(e.target.value)} className="w-full px-3 py-2 border rounded-lg" placeholder="Enter delivery person name" />
+                <input
+                  value={deliveryName}
+                  onChange={(e) => setDeliveryName(e.target.value.replace(/[^a-zA-Z\s]/g, ''))}
+                  className="w-full px-3 py-2 border rounded-lg"
+                  placeholder="Enter delivery person name"
+                  maxLength={50}
+                />
+                <p className="text-xs text-gray-500 mt-1">Only letters and spaces allowed</p>
               </div>
               <div className="flex gap-3 mt-4">
                 <button onClick={() => { setIsAssignDeliveryOpen(false); setOrderForDelivery(null); setDeliveryName(""); }} className="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg">Cancel</button>

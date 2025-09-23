@@ -7,7 +7,7 @@ import {
   deleteWithRetry,
 } from "../../../api/retry";
 import http from "../../../api/http";
-import { FaFilePdf, FaEdit, FaTrash, FaSearch, FaReply, FaEye, FaUserMd, FaCheckCircle, FaSignOutAlt, FaBox, FaPlus, FaExclamationTriangle, FaTimesCircle } from "react-icons/fa";
+import { FaFilePdf, FaEdit, FaTrash, FaSearch, FaReply, FaEye, FaUserMd, FaCheckCircle, FaSignOutAlt, FaBox, FaPlus, FaExclamationTriangle, FaTimesCircle, FaTimes } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 const ConsultationDashboard = () => {
@@ -19,6 +19,10 @@ const ConsultationDashboard = () => {
   const [inventorySearch, setInventorySearch] = useState("");
   const [inventoryFilter, setInventoryFilter] = useState("all");
   const [inventoryCategoryFilter, setInventoryCategoryFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [issueTypeFilter, setIssueTypeFilter] = useState("all");
+  const [responseFilter, setResponseFilter] = useState("all");
+  const [dateFilter, setDateFilter] = useState("all");
   const [isResponseModalOpen, setResponseModalOpen] = useState(false);
   const [selectedIssue, setSelectedIssue] = useState(null);
   const [responseFormData, setResponseFormData] = useState({
@@ -214,7 +218,33 @@ const ConsultationDashboard = () => {
       i.plantIssueid?.toLowerCase().includes(search.toLowerCase()) ||
       i.plotid?.toString().includes(search) ||
       i.issueType?.toLowerCase().includes(search.toLowerCase())
-  );
+  ).filter((i) => {
+    if (statusFilter === "all") return true;
+    return i.status === statusFilter;
+  }).filter((i) => {
+    if (issueTypeFilter === "all") return true;
+    return i.issueType === issueTypeFilter;
+  }).filter((i) => {
+    if (responseFilter === "all") return true;
+    const issueResponses = responses.filter((r) => r.issueId._id === i._id);
+    if (responseFilter === "has-responses") return issueResponses.length > 0;
+    if (responseFilter === "no-responses") return issueResponses.length === 0;
+    if (responseFilter === "my-responses") {
+      return issueResponses.some((r) => r.respondedBy === currentUserId || currentUserRole === "support");
+    }
+    return true;
+  }).filter((i) => {
+    if (dateFilter === "all") return true;
+    const issueDate = new Date(i.createdAt);
+    const now = new Date();
+    const diffTime = Math.abs(now - issueDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (dateFilter === "today") return diffDays === 1;
+    if (dateFilter === "week") return diffDays <= 7;
+    if (dateFilter === "month") return diffDays <= 30;
+    return true;
+  });
 
   const filteredInventory = inventory.filter(
     (item) =>
@@ -358,25 +388,139 @@ const ConsultationDashboard = () => {
         {/* Controls */}
         {activeTab === "consultations" && (
           <div className="bg-white rounded-xl shadow-sm border border-amber-100 p-4 sm:p-6 mb-4 sm:mb-6">
-            <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-              <div className="relative flex-1 max-w-full sm:max-w-md">
-                <FaSearch className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-amber-400" />
-                <input
-                  type="text"
-                  placeholder="Search consultations..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 sm:pl-12 pr-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm sm:text-base"
-                />
+            <div className="flex flex-col gap-4">
+              {/* Search and Report Row */}
+              <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
+                <div className="relative flex-1 max-w-full sm:max-w-md">
+                  <FaSearch className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-amber-400" />
+                  <input
+                    type="text"
+                    placeholder="Search consultations..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full pl-10 sm:pl-12 pr-4 py-3 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm sm:text-base"
+                  />
+                </div>
+                <button
+                  onClick={handleReport}
+                  className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-amber-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 text-sm sm:text-base whitespace-nowrap"
+                >
+                  <FaFilePdf className="flex-shrink-0" />
+                  <span className="hidden xs:inline">Generate Report</span>
+                  <span className="xs:hidden">Report</span>
+                </button>
               </div>
-              <button
-                onClick={handleReport}
-                className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-amber-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 text-sm sm:text-base whitespace-nowrap"
-              >
-                <FaFilePdf className="flex-shrink-0" />
-                <span className="hidden xs:inline">Generate Report</span>
-                <span className="xs:hidden">Report</span>
-              </button>
+
+              {/* Filters Row */}
+              <div className="flex flex-wrap gap-3 items-center">
+                <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                  <FaSearch className="text-amber-500" />
+                  <span>Filters:</span>
+                </div>
+
+                {/* Status Filter */}
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="px-3 py-2 border-2 border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm bg-white"
+                >
+                  <option value="all">All Status</option>
+                  <option value="Open">Open Issues</option>
+                  <option value="Closed">Closed Issues</option>
+                </select>
+
+                {/* Issue Type Filter */}
+                <select
+                  value={issueTypeFilter}
+                  onChange={(e) => setIssueTypeFilter(e.target.value)}
+                  className="px-3 py-2 border-2 border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm bg-white"
+                >
+                  <option value="all">All Types</option>
+                  <option value="Pest">Pest</option>
+                  <option value="Disease">Disease</option>
+                  <option value="Soil Problem">Soil Problem</option>
+                  <option value="Water Stress">Water Stress</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                {/* Response Filter */}
+                <select
+                  value={responseFilter}
+                  onChange={(e) => setResponseFilter(e.target.value)}
+                  className="px-3 py-2 border-2 border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm bg-white"
+                >
+                  <option value="all">All Issues</option>
+                  <option value="has-responses">Has Responses</option>
+                  <option value="no-responses">No Responses</option>
+                  <option value="my-responses">My Responses</option>
+                </select>
+
+                {/* Date Filter */}
+                <select
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value)}
+                  className="px-3 py-2 border-2 border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm hover:border-amber-300 transition-all duration-200 text-sm bg-white"
+                >
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+
+                {/* Clear Filters Button */}
+                {(statusFilter !== "all" || issueTypeFilter !== "all" || responseFilter !== "all" || dateFilter !== "all") && (
+                  <button
+                    onClick={() => {
+                      setStatusFilter("all");
+                      setIssueTypeFilter("all");
+                      setResponseFilter("all");
+                      setDateFilter("all");
+                    }}
+                    className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors duration-200 text-sm flex items-center gap-1"
+                  >
+                    <FaTimes className="text-xs" />
+                    Clear Filters
+                  </button>
+                )}
+              </div>
+
+              {/* Filter Results Summary */}
+              <div className="flex items-center justify-between text-sm text-gray-600 border-t border-amber-100 pt-3">
+                <div className="flex items-center gap-4">
+                  <span>Showing <strong>{filteredIssues.length}</strong> of <strong>{issues.length}</strong> consultations</span>
+                  {(statusFilter !== "all" || issueTypeFilter !== "all" || responseFilter !== "all" || dateFilter !== "all") && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-amber-600 font-medium">Active filters:</span>
+                      <div className="flex flex-wrap gap-1">
+                        {statusFilter !== "all" && (
+                          <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium">
+                            Status: {statusFilter}
+                          </span>
+                        )}
+                        {issueTypeFilter !== "all" && (
+                          <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium">
+                            Type: {issueTypeFilter}
+                          </span>
+                        )}
+                        {responseFilter !== "all" && (
+                          <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium">
+                            {responseFilter === "has-responses" ? "Has Responses" :
+                             responseFilter === "no-responses" ? "No Responses" :
+                             "My Responses"}
+                          </span>
+                        )}
+                        {dateFilter !== "all" && (
+                          <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium">
+                            {dateFilter === "today" ? "Today" :
+                             dateFilter === "week" ? "This Week" :
+                             "This Month"}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         )}

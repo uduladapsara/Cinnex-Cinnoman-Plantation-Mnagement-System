@@ -42,6 +42,14 @@ const inventorySchema = new Schema({
         type: String,
         default: "",
     },
+    manufactureDate: {
+        type: Date,
+        default: null,
+    },
+    expireDate: {
+        type: Date,
+        default: null,
+    },
     status: {
         type: String,
         enum: ["Available", "Low Stock", "Out of Stock"],

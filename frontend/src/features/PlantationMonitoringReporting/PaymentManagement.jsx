@@ -214,12 +214,6 @@ export default function PaymentManagement() {
               >
                 💳 Payments
               </button>
-              <button
-                onClick={() => navigate("/user/profile")}
-                className="text-gray-600 hover:text-amber-600 px-3 py-2 text-sm font-medium transition-colors duration-200 border-b-2 border-transparent hover:border-amber-500"
-              >
-                👤 Profile
-              </button>
             </div>
 
             {/* User Menu */}

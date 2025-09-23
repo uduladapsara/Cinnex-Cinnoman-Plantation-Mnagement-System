@@ -15,6 +15,10 @@ const SupportDashboard = () => {
   const [issues, setIssues] = useState([]);
   const [responses, setResponses] = useState([]);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [issueTypeFilter, setIssueTypeFilter] = useState("all");
+  const [responseFilter, setResponseFilter] = useState("all");
+  const [dateFilter, setDateFilter] = useState("all");
   const [isResponseModalOpen, setResponseModalOpen] = useState(false);
   const [selectedIssue, setSelectedIssue] = useState(null);
   const [responseFormData, setResponseFormData] = useState({
@@ -137,7 +141,30 @@ const SupportDashboard = () => {
       i.plantIssueid?.toLowerCase().includes(search.toLowerCase()) ||
       i.plotid?.toString().includes(search) ||
       i.issueType?.toLowerCase().includes(search.toLowerCase())
-  );
+  ).filter((i) => {
+    if (statusFilter === "all") return true;
+    return i.status === statusFilter;
+  }).filter((i) => {
+    if (issueTypeFilter === "all") return true;
+    return i.issueType === issueTypeFilter;
+  }).filter((i) => {
+    if (responseFilter === "all") return true;
+    const issueResponses = responses.filter((r) => r.issueId._id === i._id);
+    if (responseFilter === "has-responses") return issueResponses.length > 0;
+    if (responseFilter === "no-responses") return issueResponses.length === 0;
+    return true;
+  }).filter((i) => {
+    if (dateFilter === "all") return true;
+    const issueDate = new Date(i.createdAt);
+    const now = new Date();
+    const diffTime = Math.abs(now - issueDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (dateFilter === "today") return diffDays === 1;
+    if (dateFilter === "week") return diffDays <= 7;
+    if (dateFilter === "month") return diffDays <= 30;
+    return true;
+  });
 
   const getStatusColor = (status) => {
     return status === "Open"
@@ -284,26 +311,137 @@ const SupportDashboard = () => {
 
         {/* Controls */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
-          <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-            <div className="relative flex-1 max-w-full lg:max-w-md">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <FaSearch className="text-gray-400 text-sm" />
+          <div className="flex flex-col gap-4">
+            {/* Search and Report Row */}
+            <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+              <div className="relative flex-1 max-w-full lg:max-w-md">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <FaSearch className="text-gray-400 text-sm" />
+                </div>
+                <input
+                  type="text"
+                  placeholder="Search plantation issues..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors text-gray-900 placeholder-gray-500"
+                />
               </div>
-              <input
-                type="text"
-                placeholder="Search plantation issues..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors text-gray-900 placeholder-gray-500"
-              />
+              <button
+                onClick={handleReport}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-gray-900 text-white rounded-lg font-medium shadow-sm hover:bg-gray-800 transition-colors"
+              >
+                <FaFilePdf className="text-sm" />
+                <span>Generate Report</span>
+              </button>
             </div>
-            <button
-              onClick={handleReport}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-gray-900 text-white rounded-lg font-medium shadow-sm hover:bg-gray-800 transition-colors"
-            >
-              <FaFilePdf className="text-sm" />
-              <span>Generate Report</span>
-            </button>
+
+            {/* Filters Row */}
+            <div className="flex flex-wrap gap-3 items-center">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                <FaSearch className="text-orange-500" />
+                <span>Filters:</span>
+              </div>
+
+              {/* Status Filter */}
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm hover:border-gray-300 transition-all duration-200 text-sm bg-white"
+              >
+                <option value="all">All Status</option>
+                <option value="Open">Open Issues</option>
+                <option value="Closed">Closed Issues</option>
+              </select>
+
+              {/* Issue Type Filter */}
+              <select
+                value={issueTypeFilter}
+                onChange={(e) => setIssueTypeFilter(e.target.value)}
+                className="px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm hover:border-gray-300 transition-all duration-200 text-sm bg-white"
+              >
+                <option value="all">All Types</option>
+                <option value="Pest">Pest</option>
+                <option value="Disease">Disease</option>
+                <option value="Soil Problem">Soil Problem</option>
+                <option value="Water Stress">Water Stress</option>
+                <option value="Other">Other</option>
+              </select>
+
+              {/* Response Filter */}
+              <select
+                value={responseFilter}
+                onChange={(e) => setResponseFilter(e.target.value)}
+                className="px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm hover:border-gray-300 transition-all duration-200 text-sm bg-white"
+              >
+                <option value="all">All Issues</option>
+                <option value="has-responses">Has Responses</option>
+                <option value="no-responses">No Responses</option>
+              </select>
+
+              {/* Date Filter */}
+              <select
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value)}
+                className="px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm hover:border-gray-300 transition-all duration-200 text-sm bg-white"
+              >
+                <option value="all">All Time</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+              </select>
+
+              {/* Clear Filters Button */}
+              {(statusFilter !== "all" || issueTypeFilter !== "all" || responseFilter !== "all" || dateFilter !== "all") && (
+                <button
+                  onClick={() => {
+                    setStatusFilter("all");
+                    setIssueTypeFilter("all");
+                    setResponseFilter("all");
+                    setDateFilter("all");
+                  }}
+                  className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors duration-200 text-sm flex items-center gap-1"
+                >
+                  <FaTimes className="text-xs" />
+                  Clear Filters
+                </button>
+              )}
+            </div>
+
+            {/* Filter Results Summary */}
+            <div className="flex items-center justify-between text-sm text-gray-600 border-t border-gray-100 pt-3">
+              <div className="flex items-center gap-4">
+                <span>Showing <strong>{filteredIssues.length}</strong> of <strong>{issues.length}</strong> issues</span>
+                {(statusFilter !== "all" || issueTypeFilter !== "all" || responseFilter !== "all" || dateFilter !== "all") && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-orange-600 font-medium">Active filters:</span>
+                    <div className="flex flex-wrap gap-1">
+                      {statusFilter !== "all" && (
+                        <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium">
+                          Status: {statusFilter}
+                        </span>
+                      )}
+                      {issueTypeFilter !== "all" && (
+                        <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium">
+                          Type: {issueTypeFilter}
+                        </span>
+                      )}
+                      {responseFilter !== "all" && (
+                        <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium">
+                          {responseFilter === "has-responses" ? "Has Responses" : "No Responses"}
+                        </span>
+                      )}
+                      {dateFilter !== "all" && (
+                        <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium">
+                          {dateFilter === "today" ? "Today" :
+                           dateFilter === "week" ? "This Week" :
+                           "This Month"}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 

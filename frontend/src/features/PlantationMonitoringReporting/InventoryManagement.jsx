@@ -292,14 +292,6 @@ export default function InventoryManagement() {
                   Manage your inventory items, prices, and stock levels
                 </p>
               </div>
-
-              {/* Add Item Button */}
-              <button
-                onClick={() => setShowAddModal(true)}
-                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-3 rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-              >
-                ➕ Add New Item
-              </button>
             </div>
           </div>
 
