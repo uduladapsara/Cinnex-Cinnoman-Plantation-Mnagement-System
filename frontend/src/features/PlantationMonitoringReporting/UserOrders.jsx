@@ -34,23 +34,47 @@ export default function UserOrders() {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'pending': return 'bg-gradient-to-r from-amber-100 to-yellow-100 text-amber-800 border border-amber-200';
-      case 'approved': return 'bg-gradient-to-r from-emerald-100 to-green-100 text-emerald-800 border border-emerald-200';
-      case 'rejected': return 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border border-red-200';
-      case 'completed': return 'bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-800 border border-blue-200';
-      case 'payment_required': return 'bg-gradient-to-r from-purple-100 to-violet-100 text-purple-800 border border-purple-200';
-      default: return 'bg-gradient-to-r from-gray-100 to-slate-100 text-gray-800 border border-gray-200';
+      case 'pending': return 'bg-amber-100 text-amber-800';
+      case 'approved': return 'bg-green-100 text-green-800';
+      case 'rejected': return 'bg-red-100 text-red-800';
+      case 'completed': return 'bg-blue-100 text-blue-800';
+      case 'payment_required': return 'bg-orange-100 text-orange-800';
+      default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'pending': return '⏳';
-      case 'approved': return '✅';
-      case 'rejected': return '❌';
-      case 'completed': return '�';
-      case 'payment_required': return '💳';
-      default: return '❓';
+      case 'pending': return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+      case 'approved': return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+      case 'rejected': return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+      case 'completed': return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+      case 'payment_required': return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+      );
+      default: return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
     }
   };
 
@@ -75,95 +99,98 @@ export default function UserOrders() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 relative overflow-hidden">
+    <div className="min-h-screen bg-white relative overflow-hidden">
       {/* Unique Background Elements */}
       <div className="absolute inset-0 -z-10">
-        {/* Primary geometric pattern */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-5">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-blue-400/40 to-indigo-400/40 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-gradient-to-br from-indigo-400/30 to-purple-400/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-3xl animate-pulse delay-500"></div>
+        {/* Modern minimal background pattern */}
+        <div className="absolute top-0 left-0 w-full h-full">
+          <div className="absolute top-10 right-10 w-80 h-80 bg-gradient-to-br from-amber-50 to-orange-50 rounded-full blur-3xl opacity-40"></div>
+          <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-gradient-to-br from-amber-100/20 to-orange-100/20 rounded-full blur-3xl"></div>
         </div>
 
-        {/* Floating particles effect */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
+        {/* Subtle geometric shapes */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(8)].map((_, i) => (
             <div
               key={i}
-              className="absolute w-2 h-2 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 rounded-full animate-bounce"
+              className="absolute bg-gradient-to-r from-amber-500/5 to-orange-500/5 rounded-3xl"
               style={{
+                width: `${80 + Math.random() * 120}px`,
+                height: `${80 + Math.random() * 120}px`,
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 2}s`
+                transform: `rotate(${Math.random() * 360}deg)`,
+                opacity: 0.4
               }}
             ></div>
           ))}
         </div>
 
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.3) 1px, transparent 0)`,
-          backgroundSize: '50px 50px'
+        {/* Professional grid pattern */}
+        <div className="absolute inset-0 opacity-[0.015]" style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(234, 88, 12, 0.4) 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
         }}></div>
       </div>
-      {/* Modern Navigation */}
-      <nav className="bg-white/80 backdrop-blur-lg shadow-sm border-b border-gray-200/50 sticky top-0 z-50">
-        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Elegant Navigation */}
+      <nav className="bg-white shadow-sm border-b border-amber-100 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo */}
+            {/* Modern Logo */}
             <div className="flex items-center cursor-pointer" onClick={() => navigate("/user")}>
-              <div className="w-10 h-10 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-3 shadow-lg">
-                <span className="text-white text-lg font-bold">C</span>
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-600 blur-sm opacity-60 rounded-xl"></div>
+                <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-orange-600 rounded-xl flex items-center justify-center mr-3 shadow-md relative">
+                  <span className="text-white text-lg font-bold">C</span>
+                </div>
               </div>
               <div>
-                <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
                   Cinnex
                 </span>
-                <div className="text-xs text-gray-500 -mt-1">Premium Quality</div>
+                <div className="text-xs text-amber-800/70 -mt-1">Premium Quality</div>
               </div>
             </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1">
+            {/* Desktop Navigation - Simplified and Professional */}
+            <div className="hidden md:flex items-center space-x-2">
               <button
                 onClick={() => navigate("/user")}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="px-4 py-2 rounded-full text-sm font-medium text-amber-800 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
               >
-                🏠 Home
+                Home
               </button>
               <button
                 onClick={() => navigate("/user")}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="px-4 py-2 rounded-full text-sm font-medium text-amber-800 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
               >
-                🛒 Shop
+                Shop
               </button>
               <button
                 onClick={() => navigate("/user/orders")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                   window.location.pathname === "/user/orders"
-                    ? "bg-amber-500 text-white shadow-md"
-                    : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"
+                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md"
+                    : "text-amber-800 hover:text-amber-600 hover:bg-amber-50"
                 }`}
               >
-                📦 Orders
+                Orders
               </button>
               <button
                 onClick={() => navigate("/user/payments")}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="px-4 py-2 rounded-full text-sm font-medium text-amber-800 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
               >
-                💳 Payments
+                Payments
               </button>
             </div>
 
             {/* Right Side Actions */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center">
               {/* Logout Button */}
               <button
                 onClick={handleLogout}
-                className="hidden sm:flex items-center px-4 py-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 rounded-lg text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md"
+                className="flex items-center px-5 py-2 border border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full text-sm font-medium transition-all duration-200"
               >
-                <span className="mr-2">🚪</span>
                 Logout
               </button>
             </div>
@@ -174,95 +201,87 @@ export default function UserOrders() {
       {/* Main Content */}
       <div className="py-8 px-4">
         <div className="max-w-screen-xl mx-auto">
-          {/* Modern Header Section */}
-          <div className="relative mb-16">
-            {/* Enhanced Background Elements */}
-            <div className="absolute inset-0 -z-10">
-              <div className="absolute top-10 left-10 w-72 h-72 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl animate-pulse"></div>
-              <div className="absolute bottom-10 right-10 w-96 h-96 bg-gradient-to-br from-indigo-400/15 to-purple-400/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-br from-blue-300/10 to-indigo-300/10 rounded-full blur-3xl animate-pulse delay-500"></div>
-
-              {/* Additional unique elements */}
-              <div className="absolute top-20 right-20 w-32 h-32 bg-gradient-to-br from-cyan-400/15 to-blue-400/15 rounded-full blur-2xl animate-pulse delay-700"></div>
-              <div className="absolute bottom-32 left-20 w-40 h-40 bg-gradient-to-br from-violet-400/12 to-purple-400/12 rounded-full blur-2xl animate-pulse delay-300"></div>
+          {/* Elegant Header Section */}
+          <div className="relative mb-12">
+            {/* Minimal Background Elements */}
+            <div className="absolute inset-0 -z-10 overflow-hidden">
+              <div className="absolute right-0 top-10 w-64 h-64 bg-amber-100/30 rounded-full blur-2xl"></div>
+              <div className="absolute left-10 bottom-0 w-72 h-72 bg-orange-100/20 rounded-full blur-2xl"></div>
             </div>
 
-            <div className="text-center relative">
-              {/* Enhanced Modern Icon */}
-              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-3xl mb-8 shadow-2xl transform hover:scale-105 transition-all duration-500 relative">
-                <span className="text-4xl filter drop-shadow-sm">📦</span>
-                {/* Icon glow effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-3xl blur-xl opacity-50 animate-pulse"></div>
+            <div className="text-center relative max-w-3xl mx-auto py-10">
+              {/* Clean, Professional Icon */}
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl mb-6 shadow-lg relative">
+                <div className="absolute inset-0 bg-white opacity-20 rounded-2xl"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+                </svg>
               </div>
 
-              {/* Professional Title with enhanced styling */}
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white drop-shadow-2xl relative">
-                <span className="bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent drop-shadow-lg relative">
-                  My Orders
-                  {/* Text glow effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent blur-sm opacity-50"></div>
-                </span>
+              {/* Clean, Professional Title */}
+              <h1 className="text-3xl md:text-4xl font-bold mb-3 text-amber-900">
+                My Orders
               </h1>
 
-              {/* Enhanced Subtitle */}
-              <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-white/90 mb-4 leading-relaxed drop-shadow-lg font-medium">
-                  Track your order history and manage payments with ease
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <div className="inline-flex items-center px-4 py-2 bg-white/90 backdrop-blur-md rounded-full text-blue-800 text-sm font-medium border border-blue-200/50 shadow-lg">
-                    <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-                    Professional Order Management
-                  </div>
-                  <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-indigo-500/90 to-purple-500/90 backdrop-blur-md rounded-full text-white text-sm font-medium border border-indigo-300/50 shadow-lg">
-                    <span className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></span>
-                    Real-time Tracking
-                  </div>
-                </div>
-              </div>
+              {/* Clean Subtitle */}
+              <p className="text-amber-700/80 mb-6 max-w-xl mx-auto">
+                View your order history, track shipments, and manage payments in one place
+              </p>
+              
+              {/* Simple Divider */}
+              <div className="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto rounded-full"></div>
             </div>
           </div>
 
           {/* Orders List */}
           {orders.length === 0 ? (
-            <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-gray-200/50 p-16 text-center max-w-md mx-auto hover:shadow-2xl transition-all duration-500 relative overflow-hidden group">
-              {/* Empty state glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-indigo-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-              <div className="text-7xl mb-6 filter drop-shadow-sm relative z-10">📦</div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-3 relative z-10">No Orders Yet</h3>
-              <p className="text-gray-600 text-lg mb-8 leading-relaxed relative z-10">Start your shopping journey to see your orders here</p>
+            <div className="bg-white rounded-lg shadow-md border border-amber-100 p-12 text-center max-w-md mx-auto hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+              {/* Simple background accent */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-bl-full -z-10"></div>
+              
+              <div className="inline-block p-4 bg-amber-50 rounded-full mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+                </svg>
+              </div>
+              
+              <h3 className="text-2xl font-bold text-amber-900 mb-3">No Orders Yet</h3>
+              <p className="text-amber-700/80 mb-8 leading-relaxed">Start your shopping journey to see your orders here</p>
+              
               <button
                 onClick={() => navigate("/user")}
-                className="group/btn px-8 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white rounded-2xl font-semibold text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+                className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-medium rounded-md shadow hover:shadow-md transition-all duration-300"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
-                <span className="relative flex items-center">
-                  🛍️ Start Shopping
-                  <span className="ml-2 group-hover/btn:translate-x-1 transition-transform duration-200">→</span>
+                <span className="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                  </svg>
+                  Start Shopping
                 </span>
               </button>
             </div>
           ) : (
             <div className="space-y-8">
               {orders.map((order) => (
-                <div key={order._id} className="group bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl border border-gray-200/50 hover:shadow-2xl hover:border-blue-300/50 transition-all duration-500 overflow-hidden hover:-translate-y-2 relative">
-                  {/* Unique card glow effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-purple-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
+                <div key={order._id} className="group bg-white rounded-lg shadow-md border border-amber-100 overflow-hidden hover:shadow-lg transition-all duration-300 relative">
+                  
                   {/* Order Header */}
-                  <div className="bg-gradient-to-r from-blue-50/50 to-indigo-50/50 px-8 py-6 border-b border-gray-200/50 relative">
+                  <div className="bg-amber-50 px-6 py-4 border-b border-amber-100 relative">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-14 h-14 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                          <span className="text-white text-xl">📦</span>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-orange-600 rounded-md flex items-center justify-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+                          </svg>
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+                          <h3 className="text-lg font-bold text-amber-900">
                             Order #{order.orderId}
                           </h3>
-                          <p className="text-gray-600 font-medium flex items-center">
-                            <span className="mr-2">📅</span>
+                          <p className="text-amber-700/80 text-sm flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
                             {new Date(order.createdAt).toLocaleDateString('en-US', {
                               year: 'numeric',
                               month: 'long',
@@ -271,19 +290,20 @@ export default function UserOrders() {
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-4">
-                        <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-bold shadow-sm backdrop-blur-sm ${getStatusColor(order.status)}`}>
-                          <span className="mr-2 text-lg">{getStatusIcon(order.status)}</span>
+                      <div className="flex items-center space-x-3">
+                        <span className={`inline-flex items-center px-3 py-1 rounded-md text-sm font-medium ${getStatusColor(order.status)}`}>
+                          <span className="mr-1">{getStatusIcon(order.status)}</span>
                           {order.status.replace('_', ' ').toUpperCase()}
                         </span>
                         {order.status === 'payment_required' && (
                           <button
                             onClick={() => handlePayment(order._id)}
-                            className="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white rounded-2xl font-bold text-sm shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+                            className="px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-md font-medium text-sm transition-all duration-300"
                           >
-                            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
-                            <span className="relative flex items-center">
-                              <span className="mr-2">💳</span>
+                            <span className="flex items-center">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                              </svg>
                               Pay Now
                             </span>
                           </button>

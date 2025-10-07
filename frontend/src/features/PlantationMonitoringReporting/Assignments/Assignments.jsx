@@ -10,7 +10,9 @@ import { FaFilePdf } from "react-icons/fa";
 const allowOnlyText = (e) => {
   if (!/[a-zA-Z\s]/.test(e.key)) e.preventDefault();
 };
-const allowFutureDates = () => new Date().toISOString().split("T")[0];
+
+//  Utility to get today's date
+const getToday = () => new Date().toISOString().split("T")[0];
 
 export default function Assignments() {
   const [isModalOpen, setModalOpen] = useState(false);
@@ -21,9 +23,9 @@ export default function Assignments() {
     farmerId: "",
     farmerName: "",
     plotid: "",
-    assignedDate: "",
+    assignedDate: getToday(), //  default to today
   });
-  const [errors, setErrors] = useState({}); // ✅ validation errors
+  const [errors, setErrors] = useState({}); //  validation errors
 
   useEffect(() => {
     fetchData();
@@ -38,7 +40,7 @@ export default function Assignments() {
       setAssignments(aRes.data);
       setPlots(pRes.data);
     } catch (err) {
-      console.error("❌ Failed to fetch:", err.message);
+      console.error(" Failed to fetch:", err.message);
     }
   };
 
@@ -47,7 +49,7 @@ export default function Assignments() {
     if (!formData.farmerId) {
       newErrors.farmerId = "Farmer ID is required.";
     } else {
-      // ✅ Duplicate check
+      //  Duplicate check
       const duplicate = assignments.find(
         (a) =>
           a.farmerId.toString() === formData.farmerId.toString() &&
@@ -82,7 +84,12 @@ export default function Assignments() {
     }
     fetchData();
     setModalOpen(false);
-    setFormData({ farmerId: "", farmerName: "", plotid: "", assignedDate: "" });
+    setFormData({
+      farmerId: "",
+      farmerName: "",
+      plotid: "",
+      assignedDate: getToday(), //  reset to today
+    });
     setErrors({});
   };
 
@@ -234,15 +241,14 @@ export default function Assignments() {
           <p className="text-red-500 text-sm mb-2">{errors.plotid}</p>
         )}
 
-        {/* Date */}
+        {/* Date (auto today, not editable) */}
         <input
           type="date"
-          className="border w-full px-3 py-2 mb-1 rounded"
+          className="border w-full px-3 py-2 mb-1 rounded bg-gray-100 cursor-not-allowed"
           value={formData.assignedDate}
-          min={allowFutureDates()}
-          onChange={(e) =>
-            setFormData({ ...formData, assignedDate: e.target.value })
-          }
+          min={getToday()}
+          max={getToday()}
+          readOnly
         />
         {errors.assignedDate && (
           <p className="text-red-500 text-sm mb-2">{errors.assignedDate}</p>

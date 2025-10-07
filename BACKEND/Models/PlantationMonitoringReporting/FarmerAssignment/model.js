@@ -10,7 +10,7 @@ const farmerAssignmentSchema = new Schema({
     type: String,
     required: true,
   },
-  plotid: {   // ✅ numeric plotid, not ObjectId
+  plotid: {   //  numeric plotid, not ObjectId
     type: Number,
     required: true
   },

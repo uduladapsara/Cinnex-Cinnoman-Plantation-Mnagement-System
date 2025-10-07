@@ -64,10 +64,10 @@ export default function Batches() {
   const handleSave = async () => {
     const newErrors = {};
 
-    if (!formData.plotid) newErrors.plotid = "⚠️ Plot is required";
-    if (!formData.farmerId) newErrors.farmerId = "⚠️ Farmer is required";
-    if (!formData.weightKg) newErrors.weightKg = "⚠️ Weight is required";
-    if (!formData.status) newErrors.status = "⚠️ Status is required";
+    if (!formData.plotid) newErrors.plotid = " Plot is required";
+    if (!formData.farmerId) newErrors.farmerId = " Farmer is required";
+    if (!formData.weightKg) newErrors.weightKg = " Weight is required";
+    if (!formData.status) newErrors.status = " Status is required";
 
     setErrors(newErrors);
 

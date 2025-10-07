@@ -3,7 +3,7 @@ const Schema = mongoose.Schema;
 
 const harvestBatchSchema = new Schema({
   harvestId: { 
-    type: String,  // ✅ changed from Number → String
+    type: String,  //  changed from Number → String
     unique: true,
     required: true
   },
@@ -31,7 +31,7 @@ const harvestBatchSchema = new Schema({
   }
 }, { timestamps: true });
 
-// ✅ Auto-generate harvestId with prefix HB + 3-digit sequence
+//  Auto-generate harvestId with prefix HB + 3-digit sequence
 harvestBatchSchema.pre("save", async function (next) {
   if (this.harvestId) return next(); // skip if already set
 
@@ -46,7 +46,7 @@ harvestBatchSchema.pre("save", async function (next) {
       newNumber = lastNumber + 1;
     }
 
-    // ✅ Format as HB001, HB002, etc.
+    //  Format as HB001, HB002, etc.
     this.harvestId = "HB" + newNumber.toString().padStart(3, "0");
 
     next();

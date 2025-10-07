@@ -5,8 +5,6 @@ import ModalForm from "../../../components/ModalForm";
 import { generateReport } from "../../../components/Report";
 import {
   getWithRetry,
-  postWithRetry,
-  putWithRetry,
   deleteWithRetry,
 } from "../../../api/retry";
 import http from "../../../api/http";
@@ -73,12 +71,12 @@ export default function Issues() {
   const handleSave = async () => {
     const newErrors = {};
 
-    if (!formData.plotid) newErrors.plotid = "⚠️ Plot is required";
-    if (!formData.reportedBy) newErrors.reportedBy = "⚠️ Farmer is required";
-    if (!formData.issueType) newErrors.issueType = "⚠️ Issue type is required";
-    if (!formData.description) newErrors.description = "⚠️ Description is required";
-    if (!formData.status) newErrors.status = "⚠️ Status is required";
-    if (!formData.photo) newErrors.photo = "⚠️ Photo is required";
+    if (!formData.plotid) newErrors.plotid = " Plot is required";
+    if (!formData.reportedBy) newErrors.reportedBy = " Farmer is required";
+    if (!formData.issueType) newErrors.issueType = " Issue type is required";
+    if (!formData.description) newErrors.description = " Description is required";
+    if (!formData.status) newErrors.status = " Status is required";
+    if (!formData.photo) newErrors.photo = " Photo is required";
 
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
@@ -93,9 +91,13 @@ export default function Issues() {
 
     try {
       if (formData._id) {
-        await putWithRetry(`/issues/${formData._id}`, fd);
+        await http.put(`/issues/${formData._id}`, fd, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
       } else {
-        await postWithRetry("/issues", fd);
+        await http.post("/issues", fd, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
       }
       await fetchData();
       setModalOpen(false);
@@ -152,10 +154,19 @@ export default function Issues() {
     )
     .map((row) => ({
       ...row,
+      photoUrl: row.photoUrl ? (
+        <img
+          src={`http://localhost:5000${row.photoUrl}`}
+          alt="Issue"
+          className="h-12 w-12 object-cover rounded"
+        />
+      ) : (
+        "No photo"
+      ),
       actions: (
         <>
           {userRole === "plantation" && (
-            <>
+            <div className="flex space-x-2">
               <button
                 onClick={() => handleEdit(row)}
                 className="px-3 py-1 border rounded bg-blue-100 text-blue-700"
@@ -168,7 +179,7 @@ export default function Issues() {
               >
                 DELETE
               </button>
-            </>
+            </div>
           )}
         </>
       ),

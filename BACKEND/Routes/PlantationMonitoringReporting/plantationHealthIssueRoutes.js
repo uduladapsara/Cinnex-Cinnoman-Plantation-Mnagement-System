@@ -25,8 +25,8 @@ const upload = multer({
 
 // Routes
 router.get('/', auth, controller.getIssues);
-router.post('/', auth, requireRole(['plantation']), upload.single('photo'), controller.addIssue);
-router.put('/:id', auth, requireRole(['plantation']), upload.single('photo'), controller.updateIssue);
-router.delete('/:id', auth, requireRole(['plantation']), controller.deleteIssue);
+router.post('/', auth, requireRole(['plantation', 'factory']), upload.single('photo'), controller.addIssue);
+router.put('/:id', auth, requireRole(['plantation', 'factory']), upload.single('photo'), controller.updateIssue);
+router.delete('/:id', auth, requireRole(['plantation', 'factory']), controller.deleteIssue);
 
 module.exports = router;

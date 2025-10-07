@@ -1,3 +1,4 @@
+// src/features/PlantationMonitoringReporting/Fertilizes/Fertilizes.jsx
 import React, { useState, useEffect } from "react";
 import CrudPanel from "../../../components/CrudPanel";
 import ModalForm from "../../../components/ModalForm";
@@ -6,17 +7,33 @@ import http from "../../../api/http";
 import { getWithRetry } from "../../../api/retry";
 import { FaFilePdf } from "react-icons/fa";
 
+//  Charts
+import {
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Legend,
+} from "recharts";
+
 const allowOnlyNumbers = (e) => {
   if (!/[0-9]/.test(e.key)) e.preventDefault();
 };
-const allowFutureDates = () => new Date().toISOString().split("T")[0];
+
+// Utility: get today
+const getToday = () => new Date().toISOString().split("T")[0];
 
 export default function Fertilizes() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [fertilizes, setFertilizes] = useState([]);
   const [plots, setPlots] = useState([]);
-  const [allFarmers, setAllFarmers] = useState([]); // 👈 all farmers
-  const [farmers, setFarmers] = useState([]);       // 👈 filtered farmers
+  const [allFarmers, setAllFarmers] = useState([]);
+  const [farmers, setFarmers] = useState([]);
   const [search, setSearch] = useState("");
   const [formData, setFormData] = useState({
     farmerId: "",
@@ -24,7 +41,7 @@ export default function Fertilizes() {
     plotid: "",
     type: "",
     units: "",
-    distributedDate: "",
+    distributedDate: getToday(),
   });
   const [errors, setErrors] = useState({});
 
@@ -37,17 +54,16 @@ export default function Fertilizes() {
       const [fRes, pRes, aRes] = await Promise.all([
         getWithRetry("/fertilizes", 3),
         getWithRetry("/plots", 3),
-        getWithRetry("/assignments", 3), // 👈 get all farmers
+        getWithRetry("/assignments", 3),
       ]);
       setFertilizes(fRes.data);
       setPlots(pRes.data);
       setAllFarmers(aRes.data);
     } catch (err) {
-      console.error("❌ Failed to fetch:", err.message);
+      console.error(" Failed to fetch:", err.message);
     }
   };
 
-  // 👇 filter farmers when a plot is selected
   const handlePlotChange = (plotid) => {
     setFormData({
       ...formData,
@@ -93,7 +109,7 @@ export default function Fertilizes() {
       plotid: "",
       type: "",
       units: "",
-      distributedDate: "",
+      distributedDate: getToday(),
     });
     setErrors({});
     setFarmers([]);
@@ -174,6 +190,28 @@ export default function Fertilizes() {
     },
   ];
 
+  //  Aggregate fertilizer units by TYPE (instead of Farmer)
+  const typeChartData = Object.values(
+    fertilizes.reduce((acc, f) => {
+      if (!acc[f.type]) {
+        acc[f.type] = { type: f.type, value: 0 };
+      }
+      acc[f.type].value += Number(f.units) || 0;
+      return acc;
+    }, {})
+  );
+
+  const COLORS = [
+    "#0088FE",
+    "#00C49F",
+    "#FFBB28",
+    "#FF8042",
+    "#8884D8",
+    "#82CA9D",
+    "#FF6666",
+    "#FFB6C1",
+  ];
+
   return (
     <>
       <CrudPanel
@@ -205,6 +243,55 @@ export default function Fertilizes() {
         </div>
       </CrudPanel>
 
+      {/*  Charts Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        {/* Pie Chart by Type */}
+        <div className="p-4 border rounded shadow">
+          <h3 className="text-lg font-semibold mb-2">
+            Fertilizer Units by Type (Pie)
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <PieChart>
+              <Pie
+                data={typeChartData}
+                dataKey="value"
+                nameKey="type"
+                cx="50%"
+                cy="50%"
+                outerRadius={100}
+                label
+              >
+                {typeChartData.map((entry, index) => (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
+                ))}
+              </Pie>
+              <Legend />
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Bar Chart by Type */}
+        <div className="p-4 border rounded shadow">
+          <h3 className="text-lg font-semibold mb-2">
+            Fertilizer Units by Type (Bar)
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={typeChartData}>
+              <XAxis dataKey="type" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="value" fill="#8884d8" />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Modal Form */}
       <ModalForm
         isOpen={isModalOpen}
         onClose={() => setModalOpen(false)}
@@ -267,7 +354,9 @@ export default function Fertilizes() {
           <option value="Nitrogen">Nitrogen</option>
           <option value="Green manure">Green manure</option>
           <option value="Phosphorus">Phosphorus</option>
-          <option value="Farmyard manure (FYM)">Farmyard manure (FYM)</option>
+          <option value="Farmyard manure (FYM)">
+            Farmyard manure (FYM)
+          </option>
         </select>
         {errors.type && (
           <p className="text-red-500 text-sm mb-2">{errors.type}</p>
@@ -285,18 +374,17 @@ export default function Fertilizes() {
           <p className="text-red-500 text-sm mb-2">{errors.units}</p>
         )}
 
-        {/* Date */}
+        {/* Date (fixed today, no calendar icon) */}
         <input
-          type="date"
-          className="border w-full px-3 py-2 mb-1 rounded"
-          value={formData.distributedDate}
-          min={allowFutureDates()}
-          onChange={(e) =>
-            setFormData({ ...formData, distributedDate: e.target.value })
-          }
+          type="text"
+          className="border w-full px-3 py-2 mb-1 rounded bg-gray-100 cursor-not-allowed"
+          value={getToday()}
+          readOnly
         />
         {errors.distributedDate && (
-          <p className="text-red-500 text-sm mb-2">{errors.distributedDate}</p>
+          <p className="text-red-500 text-sm mb-2">
+            {errors.distributedDate}
+          </p>
         )}
       </ModalForm>
     </>

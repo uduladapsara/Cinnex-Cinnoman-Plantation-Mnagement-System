@@ -32,7 +32,7 @@ export default function Plots() {
   const [plots, setPlots] = useState([]);
   const [search, setSearch] = useState("");
   const [formData, setFormData] = useState({ plotid: "", location: "", size: "", status: "" });
-  const [errors, setErrors] = useState({}); // ✅ validation errors
+  const [errors, setErrors] = useState({}); //  validation errors
 
   const fetchPlots = async () => {
     try {

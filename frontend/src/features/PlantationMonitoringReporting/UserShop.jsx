@@ -171,20 +171,20 @@ const UserShop = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
-      {/* Modern Navigation */}
-      <nav className="bg-white/80 backdrop-blur-lg shadow-sm border-b border-gray-200/50 sticky top-0 z-50">
+      {/* Clean Navigation */}
+      <nav className="bg-white shadow-sm border-b border-amber-100 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex items-center cursor-pointer" onClick={() => setCurrentView("home")}>
-              <div className="w-10 h-10 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-3 shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-orange-600 rounded-md flex items-center justify-center mr-3">
                 <span className="text-white text-lg font-bold">C</span>
               </div>
               <div>
-                <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
                   Cinnex
                 </span>
-                <div className="text-xs text-gray-500 -mt-1">Premium Quality</div>
+                <div className="text-xs text-amber-800/70 -mt-1">Premium Quality</div>
               </div>
             </div>
 
@@ -192,35 +192,49 @@ const UserShop = () => {
             <div className="hidden md:flex items-center space-x-1">
               <button
                 onClick={() => setCurrentView("home")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
                   currentView === "home"
-                    ? "bg-amber-500 text-white shadow-md"
-                    : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"
+                    ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white"
+                    : "text-amber-800 hover:bg-amber-50"
                 }`}
               >
-                🏠 Home
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block mr-1" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                </svg>
+                Home
               </button>
               <button
                 onClick={() => setCurrentView("shop")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
                   currentView === "shop"
-                    ? "bg-amber-500 text-white shadow-md"
-                    : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"
+                    ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white"
+                    : "text-amber-800 hover:bg-amber-50"
                 }`}
               >
-                �️ Shop
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block mr-1" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                </svg>
+                Shop
               </button>
               <button
                 onClick={() => navigate("/user/orders")}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="px-4 py-2 rounded-md text-sm font-medium text-amber-800 hover:bg-amber-50 transition-all duration-200"
               >
-                � Orders
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block mr-1" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
+                  <path fillRule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clipRule="evenodd" />
+                </svg>
+                Orders
               </button>
               <button
                 onClick={() => navigate("/user/payments")}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="px-4 py-2 rounded-md text-sm font-medium text-amber-800 hover:bg-amber-50 transition-all duration-200"
               >
-                � Payments
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block mr-1" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
+                  <path fillRule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clipRule="evenodd" />
+                </svg>
+                Payments
               </button>
             </div>
 
@@ -229,13 +243,15 @@ const UserShop = () => {
               {/* Cart Button */}
               <button
                 onClick={() => setShowCart(true)}
-                className="relative p-2 text-gray-600 hover:text-amber-600 transition-colors duration-200 group"
+                className="relative p-2 text-amber-700 hover:bg-amber-50 rounded-full transition-all duration-200"
               >
                 <div className="w-6 h-6 flex items-center justify-center">
-                  <span className="text-xl group-hover:scale-110 transition-transform duration-200">🛒</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                  </svg>
                 </div>
                 {cart.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold shadow-lg animate-pulse">
+                  <span className="absolute -top-1 -right-1 bg-orange-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
                     {cart.length}
                   </span>
                 )}
@@ -244,9 +260,11 @@ const UserShop = () => {
               {/* Logout Button */}
               <button
                 onClick={handleLogout}
-                className="hidden sm:flex items-center px-4 py-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 rounded-lg text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md"
+                className="hidden sm:flex items-center px-4 py-2 border border-amber-200 text-amber-800 rounded-md text-sm font-medium hover:bg-amber-50 transition-all duration-200"
               >
-                <span className="mr-2">🚪</span>
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V4a1 1 0 00-1-1H3zm11 3a1 1 0 10-2 0v6.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L15 12.586V6z" clipRule="evenodd" />
+                </svg>
                 Logout
               </button>
             </div>
@@ -256,68 +274,46 @@ const UserShop = () => {
 
       {/* Home Page */}
       {currentView === "home" && (
-        <div className="relative overflow-hidden min-h-screen">
-          {/* Background Images */}
+        <div className="relative overflow-hidden min-h-screen bg-white">
+          {/* Simple, Elegant Background */}
           <div className="absolute inset-0 -z-10">
-            {/* Primary background image */}
+            {/* Minimal background elements */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-amber-50 rounded-full opacity-50 -mr-20 -mt-20"></div>
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-50 rounded-full opacity-60 -ml-20 -mb-20"></div>
+            
+            {/* Subtle pattern overlay */}
             <div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              className="absolute inset-0 bg-cover bg-center"
               style={{
                 backgroundImage: `url('/spice-cinnamon.jpg')`,
-                opacity: 0.3,
-                filter: 'brightness(0.6) contrast(1.0) saturate(1.1) blur(1px)',
-                backgroundColor: '#f59e0b' // Fallback color
+                opacity: 0.05
               }}
               onError={(e) => {
-                e.target.style.backgroundColor = '#f59e0b';
-                e.target.style.opacity = '0.1';
+                e.target.style.opacity = '0';
               }}
             ></div>
-
-            {/* Secondary overlay image */}
-            <div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-              style={{
-                backgroundImage: `url('/Untitled-design-15.png')`,
-                opacity: 0.22,
-                filter: 'brightness(0.8) contrast(0.9) saturate(1.0) blur(0.5px)',
-                backgroundColor: '#ea580c' // Fallback color
-              }}
-              onError={(e) => {
-                e.target.style.backgroundColor = '#ea580c';
-                e.target.style.opacity = '0.08';
-              }}
-            ></div>
-
-            {/* Gradient overlays for depth */}
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-900/60 via-orange-800/50 to-red-900/60"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20"></div>
-
-            {/* Decorative elements */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-amber-400/30 to-orange-400/30 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-orange-400/25 to-red-400/25 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-amber-300/20 to-orange-300/20 rounded-full blur-3xl animate-pulse delay-500"></div>
+            
+            {/* Light diagonal accents */}
+            <div className="absolute top-1/3 left-0 w-full h-px bg-gradient-to-r from-amber-200/0 via-amber-200/40 to-amber-200/0 rotate-6"></div>
+            <div className="absolute top-2/3 left-0 w-full h-px bg-gradient-to-r from-orange-200/0 via-orange-200/30 to-orange-200/0 -rotate-3"></div>
           </div>
 
-          {/* Hero Section */}
+          {/* Hero Section - Clean and Professional */}
           <section className="relative py-20 px-4">
-            <div className="max-w-7xl mx-auto text-center">
-              <div className="inline-flex items-center px-4 py-2 bg-white/90 backdrop-blur-md rounded-full text-amber-800 text-sm font-medium mb-8 border border-amber-200/50 shadow-lg">
-                <span className="w-2 h-2 bg-amber-500 rounded-full mr-2 animate-pulse"></span>
+            <div className="max-w-5xl mx-auto text-center">
+              <div className="inline-flex items-center px-4 py-1.5 bg-amber-50 rounded-md text-amber-800 text-sm font-medium mb-8">
+                <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mr-2"></div>
                 Premium Cinnamon Products
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white drop-shadow-2xl">
-                <span className="bg-gradient-to-r from-white via-amber-100 to-white bg-clip-text text-transparent drop-shadow-lg">
-                  Elevate Your
-                </span>
-                <br />
-                <span className="bg-gradient-to-r from-amber-200 via-orange-200 to-red-200 bg-clip-text text-transparent drop-shadow-lg">
+              <h1 className="text-4xl md:text-5xl font-bold mb-8 text-amber-900">
+                Elevate Your
+                <span className="block text-orange-600 mt-1">
                   Culinary Experience
                 </span>
               </h1>
 
-              <p className="text-xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed drop-shadow-lg font-medium">
+              <p className="text-lg text-amber-800/80 mb-10 max-w-2xl mx-auto leading-relaxed">
                 Discover the finest selection of premium cinnamon products, sourced directly from our sustainable plantations.
                 Quality, authenticity, and exceptional flavor in every product.
               </p>
@@ -325,78 +321,99 @@ const UserShop = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <button
                   onClick={() => setCurrentView("shop")}
-                  className="group px-8 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white rounded-2xl font-semibold text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+                  className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-md font-medium text-base shadow hover:shadow-md transition-all duration-300"
                 >
                   <span className="flex items-center">
-                    🛍️ Start Shopping
-                    <span className="ml-2 group-hover:translate-x-1 transition-transform duration-200">→</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                    </svg>
+                    Start Shopping
                   </span>
                 </button>
                 <button
                   onClick={() => navigate("/user/orders")}
-                  className="px-8 py-4 bg-white/80 backdrop-blur-sm border-2 border-gray-200 hover:border-amber-300 text-gray-700 hover:text-amber-700 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="px-6 py-3 bg-white border border-amber-200 text-amber-800 rounded-md font-medium text-base hover:bg-amber-50 transition-all duration-300"
                 >
-                  📦 View Orders
+                  <span className="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
+                      <path fillRule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clipRule="evenodd" />
+                    </svg>
+                    View Orders
+                  </span>
                 </button>
               </div>
             </div>
           </section>
 
-          {/* Features Section */}
-          <section className="py-20 px-4 bg-white/50 backdrop-blur-sm">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          {/* Features Section - Clean and Professional */}
+          <section className="py-16 px-4 bg-white">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 className="text-2xl md:text-3xl font-bold text-amber-900 mb-3">
                   Why Choose Cinnex?
                 </h2>
-                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                <div className="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mb-4 rounded-full"></div>
+                <p className="text-base text-amber-700/80 max-w-2xl mx-auto">
                   We're committed to delivering exceptional quality and sustainable practices
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="text-center p-8 bg-white/60 backdrop-blur-sm rounded-3xl shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300">
-                  <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <span className="text-2xl">🌱</span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-amber-100 hover:shadow transition-all duration-300">
+                  <div className="w-12 h-12 bg-green-100 rounded-md flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">Sustainable Farming</h3>
-                  <p className="text-gray-600">Environmentally responsible cultivation practices that preserve our planet</p>
+                  <h3 className="text-lg font-bold text-amber-900 mb-2">Sustainable Farming</h3>
+                  <p className="text-amber-700/80 text-sm">Environmentally responsible cultivation practices that preserve our planet</p>
                 </div>
 
-                <div className="text-center p-8 bg-white/60 backdrop-blur-sm rounded-3xl shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300">
-                  <div className="w-16 h-16 bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <span className="text-2xl">⭐</span>
+                <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-amber-100 hover:shadow transition-all duration-300">
+                  <div className="w-12 h-12 bg-amber-100 rounded-md flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                    </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">Premium Quality</h3>
-                  <p className="text-gray-600">Rigorous quality control ensures only the finest products reach you</p>
+                  <h3 className="text-lg font-bold text-amber-900 mb-2">Premium Quality</h3>
+                  <p className="text-amber-700/80 text-sm">Rigorous quality control ensures only the finest products reach you</p>
                 </div>
 
-                <div className="text-center p-8 bg-white/60 backdrop-blur-sm rounded-3xl shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <span className="text-2xl">🚚</span>
+                <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-amber-100 hover:shadow transition-all duration-300">
+                  <div className="w-12 h-12 bg-orange-100 rounded-md flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                    </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">Fast Delivery</h3>
-                  <p className="text-gray-600">Quick and reliable shipping to get your products when you need them</p>
+                  <h3 className="text-lg font-bold text-amber-900 mb-2">Fast Delivery</h3>
+                  <p className="text-amber-700/80 text-sm">Quick and reliable shipping to get your products when you need them</p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CTA Section */}
-          <section className="py-20 px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <div className="bg-gradient-to-r from-white/95 via-amber-50/95 to-orange-50/95 backdrop-blur-xl rounded-3xl p-12 text-gray-900 shadow-2xl border border-white/20">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+          {/* CTA Section - Clean and Professional */}
+          <section className="py-16 px-4">
+            <div className="max-w-3xl mx-auto text-center">
+              <div className="bg-white rounded-lg p-8 shadow-sm border border-amber-100">
+                <h2 className="text-2xl md:text-3xl font-bold mb-3 text-amber-900">
                   Ready to Experience Excellence?
                 </h2>
-                <p className="text-xl mb-8 text-gray-700 font-medium">
+                <p className="text-base mb-6 text-amber-700/80">
                   Join thousands of satisfied customers who trust Cinnex for their premium cinnamon needs
                 </p>
                 <button
                   onClick={() => setCurrentView("shop")}
-                  className="px-8 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                  className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-md font-medium transition-all duration-300"
                 >
-                  🛍️ Explore Our Collection
+                  <span className="flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                    </svg>
+                    Explore Our Collection
+                  </span>
                 </button>
               </div>
             </div>
@@ -406,14 +423,15 @@ const UserShop = () => {
 
       {/* Shop Page */}
       {currentView === "shop" && (
-        <div className="py-8 px-4">
-          <div className="max-w-7xl mx-auto">
+        <div className="py-8 px-4 bg-white">
+          <div className="max-w-6xl mx-auto">
             {/* Shop Header */}
-            <div className="text-center mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-4">
+            <div className="text-center mb-10">
+              <h1 className="text-3xl md:text-4xl font-bold text-amber-900 mb-3">
                 Premium Collection
               </h1>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <div className="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mb-4 rounded-full"></div>
+              <p className="text-base text-amber-700/80 max-w-xl mx-auto">
                 Discover our carefully curated selection of high-quality cinnamon products
               </p>
             </div>
@@ -449,37 +467,48 @@ const UserShop = () => {
 
             {/* Products Grid */}
             {!loading && !error && items.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {items.map((item) => (
                   <div
                     key={item._id}
-                    className="group bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border border-gray-200/50 hover:shadow-2xl hover:border-amber-300/50 transition-all duration-500 overflow-hidden hover:-translate-y-2"
+                    className="bg-white rounded-lg shadow-sm border border-amber-100 overflow-hidden hover:shadow transition-all duration-300"
                   >
                     {/* Product Header */}
-                    <div className="p-6 pb-4">
-                      <div className="flex items-start justify-between mb-4">
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-3">
                         <div className="flex-1">
-                          <h3 className="text-xl font-bold text-gray-900 group-hover:text-amber-600 transition-colors duration-300 mb-2">
+                          <h3 className="text-lg font-bold text-amber-900 mb-1">
                             {item.name}
                           </h3>
                           <div className="flex items-center">
-                            <span className="text-lg mr-2">
-                              {item.category === "harvest" && "🌾"}
-                              {item.category === "resource" && "🛠️"}
-                              {item.category === "final product" && "🏷️"}
-                            </span>
-                            <p className="text-sm text-gray-500 uppercase tracking-wide font-medium">
+                            {item.category === "harvest" && (
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-amber-600 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                              </svg>
+                            )}
+                            {item.category === "resource" && (
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-amber-600 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                              </svg>
+                            )}
+                            {item.category === "final product" && (
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-amber-600 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                              </svg>
+                            )}
+                            <p className="text-xs text-amber-700/70 uppercase tracking-wide font-medium">
                               {item.category.replace('-', ' ')}
                             </p>
                           </div>
                         </div>
-                        <div className={`px-3 py-1.5 rounded-full text-xs font-bold ${
+                        <div className={`px-2 py-1 rounded-md text-xs font-medium ${
                           (() => {
                             const cartQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
                             const availableQty = item.quantity - cartQty;
-                            if (availableQty <= 0) return "bg-red-100 text-red-700 border border-red-200";
-                            if (availableQty <= item.reorderLevel) return "bg-amber-100 text-amber-700 border border-amber-200";
-                            return "bg-emerald-100 text-emerald-700 border border-emerald-200";
+                            if (availableQty <= 0) return "bg-red-100 text-red-700";
+                            if (availableQty <= item.reorderLevel) return "bg-amber-100 text-amber-700";
+                            return "bg-green-100 text-green-700";
                           })()
                         }`}>
                           {(() => {
@@ -493,16 +522,16 @@ const UserShop = () => {
                       </div>
 
                       {/* Product Details */}
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl">
-                          <span className="text-sm font-medium text-gray-600">Price per {item.unit}</span>
-                          <span className="font-bold text-xl text-amber-600">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-2 bg-amber-50 rounded-md">
+                          <span className="text-xs font-medium text-amber-800">Price per {item.unit}</span>
+                          <span className="font-bold text-base text-orange-600">
                             ${item.price?.toFixed(2) || '10.00'}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl">
-                          <span className="text-sm font-medium text-gray-600">Available</span>
-                          <span className="font-semibold text-gray-900">
+                        <div className="flex items-center justify-between p-2 bg-amber-50 rounded-md">
+                          <span className="text-xs font-medium text-amber-800">Available</span>
+                          <span className="font-medium text-amber-900">
                             {(() => {
                               const cartQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
                               const availableQty = item.quantity - cartQty;
@@ -511,29 +540,29 @@ const UserShop = () => {
                           </span>
                         </div>
                         {item.manufactureDate && (
-                          <div className="flex items-center justify-between p-3 bg-blue-50/50 rounded-xl">
-                            <span className="text-sm font-medium text-gray-600">Manufactured</span>
-                            <span className="font-semibold text-blue-700">
+                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded-md">
+                            <span className="text-xs font-medium text-blue-800">Manufactured</span>
+                            <span className="font-medium text-blue-900">
                               {new Date(item.manufactureDate).toLocaleDateString()}
                             </span>
                           </div>
                         )}
                         {item.expireDate && (
-                          <div className="flex items-center justify-between p-3 bg-red-50/50 rounded-xl">
-                            <span className="text-sm font-medium text-gray-600">Expires</span>
-                            <span className={`font-semibold ${new Date(item.expireDate) < new Date() ? 'text-red-600' : 'text-red-700'}`}>
+                          <div className="flex items-center justify-between p-2 bg-red-50 rounded-md">
+                            <span className="text-xs font-medium text-red-800">Expires</span>
+                            <span className={`font-medium ${new Date(item.expireDate) < new Date() ? 'text-red-600' : 'text-red-900'}`}>
                               {new Date(item.expireDate).toLocaleDateString()}
                               {new Date(item.expireDate) < new Date() && (
-                                <span className="ml-2 text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-bold">
+                                <span className="ml-1 text-xs bg-red-100 text-red-800 px-1.5 py-0.5 rounded-md font-medium">
                                   EXPIRED
                                 </span>
                               )}
                             </span>
                           </div>
                         )}
-                        <div className="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl">
-                          <span className="text-sm font-medium text-gray-600">Item ID</span>
-                          <span className="font-mono text-sm text-gray-800 bg-white px-3 py-1 rounded-lg border border-gray-200">
+                        <div className="flex items-center justify-between p-2 bg-amber-50 rounded-md">
+                          <span className="text-xs font-medium text-amber-800">Item ID</span>
+                          <span className="font-mono text-xs text-amber-900 bg-white px-2 py-1 rounded-md border border-amber-200">
                             {item.itemId}
                           </span>
                         </div>
@@ -541,21 +570,21 @@ const UserShop = () => {
                     </div>
 
                     {/* Purchase Section */}
-                    <div className="px-6 pb-6">
+                    <div className="px-4 pb-4">
                       {/* Quantity Controls */}
-                      <div className="mb-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <label className="text-sm font-semibold text-gray-700">
+                      <div className="mb-3">
+                        <div className="flex items-center justify-between mb-2">
+                          <label className="text-xs font-medium text-amber-800">
                             Quantity ({item.unit})
                           </label>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-amber-700/70">
                             Max: {(() => {
                               const cartQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
                               return item.quantity - cartQty;
                             })()}
                           </span>
                         </div>
-                        <div className="flex items-center space-x-3">
+                        <div className="flex items-center space-x-2">
                           <button
                             onClick={() => {
                               const currentQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
@@ -563,13 +592,15 @@ const UserShop = () => {
                                 updateCartQuantity(item.itemId, currentQty - 1);
                               }
                             }}
-                            className="w-12 h-12 bg-gray-100 hover:bg-gray-200 rounded-2xl flex items-center justify-center text-gray-600 hover:text-gray-800 transition-all duration-200 font-bold shadow-sm hover:shadow-md"
+                            className="w-8 h-8 bg-amber-50 hover:bg-amber-100 rounded-md flex items-center justify-center text-amber-800 transition-all duration-200"
                             disabled={item.status === "Out of Stock"}
                           >
-                            −
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                            </svg>
                           </button>
                           <div className="flex-1 text-center">
-                            <span className="text-xl font-bold text-gray-900">
+                            <span className="text-base font-bold text-amber-900">
                               {cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0}
                             </span>
                           </div>
@@ -581,11 +612,11 @@ const UserShop = () => {
                                 addToCart(item, 1);
                               }
                             }}
-                            className={`w-12 h-12 rounded-2xl flex items-center justify-center text-gray-600 hover:text-gray-800 transition-all duration-200 font-bold shadow-sm hover:shadow-md ${
+                            className={`w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200 ${
                               (() => {
                                 const currentQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
                                 const maxAvailable = item.quantity - currentQty;
-                                return currentQty >= maxAvailable ? "bg-gray-100 text-gray-400 cursor-not-allowed" : "bg-gray-100 hover:bg-gray-200";
+                                return currentQty >= maxAvailable ? "bg-amber-50 text-amber-300 cursor-not-allowed" : "bg-amber-50 hover:bg-amber-100 text-amber-800";
                               })()
                             }`}
                             disabled={(() => {
@@ -594,7 +625,9 @@ const UserShop = () => {
                               return currentQty >= maxAvailable;
                             })()}
                           >
-                            +
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                            </svg>
                           </button>
                         </div>
                       </div>
@@ -607,15 +640,15 @@ const UserShop = () => {
                             addToCart(item, 1);
                           }
                         }}
-                        className={`w-full py-4 px-6 rounded-2xl font-bold text-sm transition-all duration-300 shadow-lg hover:shadow-xl ${
+                        className={`w-full py-2 px-3 rounded-md font-medium text-sm transition-all duration-300 ${
                           (() => {
                             const cartQty = cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity || 0;
                             const availableQty = item.quantity - cartQty;
                             return availableQty <= 0
                               ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                               : cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity > 0
-                              ? "bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white"
-                              : "bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white transform hover:-translate-y-1";
+                              ? "bg-green-500 text-white hover:bg-green-600"
+                              : "bg-gradient-to-r from-amber-500 to-orange-600 text-white hover:from-amber-600 hover:to-orange-700";
                           })()
                         }`}
                         disabled={(() => {
@@ -629,17 +662,23 @@ const UserShop = () => {
                           const availableQty = item.quantity - cartQty;
                           return availableQty <= 0 ? (
                             <span className="flex items-center justify-center">
-                              <span className="mr-2">🚫</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                              </svg>
                               Out of Stock
                             </span>
                           ) : cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity > 0 ? (
                             <span className="flex items-center justify-center">
-                              <span className="mr-2">✅</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
                               In Cart ({cart.find(cartItem => cartItem.itemId === item.itemId)?.quantity})
                             </span>
                           ) : (
                             <span className="flex items-center justify-center">
-                              <span className="mr-2">🛒</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                              </svg>
                               Add to Cart
                             </span>
                           );
@@ -656,59 +695,69 @@ const UserShop = () => {
 
       {/* Modern Cart Modal */}
       {showCart && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl max-w-lg w-full max-h-[85vh] overflow-hidden border border-white/50">
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg shadow-md max-w-lg w-full max-h-[85vh] overflow-hidden border border-amber-100">
             {/* Cart Header */}
-            <div className="p-6 border-b border-gray-200/50 bg-gradient-to-r from-amber-50/50 to-orange-50/50">
+            <div className="p-4 border-b border-amber-100 bg-amber-50">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl flex items-center justify-center mr-3">
-                    <span className="text-white text-lg">🛒</span>
+                  <div className="w-8 h-8 bg-amber-500 rounded-md flex items-center justify-center mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">Shopping Cart</h2>
-                    <p className="text-sm text-gray-600">{cart.length} item{cart.length !== 1 ? 's' : ''}</p>
+                    <h2 className="text-lg font-bold text-amber-900">Shopping Cart</h2>
+                    <p className="text-xs text-amber-700/70">{cart.length} item{cart.length !== 1 ? 's' : ''}</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowCart(false)}
-                  className="p-2 hover:bg-gray-100 rounded-xl transition-colors duration-200"
+                  className="p-1 hover:bg-amber-100 rounded-md transition-colors duration-200 text-amber-700"
                 >
-                  <span className="text-xl text-gray-500">✕</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
                 </button>
               </div>
             </div>
 
             {/* Cart Items */}
-            <div className="p-6 max-h-96 overflow-y-auto">
+            <div className="p-4 max-h-96 overflow-y-auto">
               {cart.length === 0 ? (
-                <div className="text-center py-12">
-                  <div className="text-6xl mb-4">🛒</div>
-                  <p className="text-gray-500 text-lg">Your cart is empty</p>
-                  <p className="text-gray-400 text-sm mt-2">Add some premium products!</p>
+                <div className="text-center py-10">
+                  <div className="inline-block p-4 bg-amber-50 rounded-full mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-amber-900 font-medium">Your cart is empty</p>
+                  <p className="text-amber-700/70 text-sm mt-1">Add some premium products!</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {cart.map((item) => {
                     const inventoryItem = items.find(inv => inv.itemId === item.itemId);
                     const maxAvailable = inventoryItem ? inventoryItem.quantity : item.maxAvailable;
 
                     return (
-                      <div key={item.itemId} className="flex items-center justify-between p-4 bg-gray-50/50 rounded-2xl border border-gray-100/50">
-                        <div className="flex-1">
-                          <h3 className="font-bold text-gray-900 mb-1">{item.name}</h3>
-                          <p className="text-sm text-gray-600 mb-2">${item.price} each • {item.unit}</p>
-                          <p className="text-xs text-gray-500">Available: {maxAvailable} {item.unit}</p>
+                      <div key={item.itemId} className="flex items-center justify-between p-3 bg-amber-50 rounded-md">
+                        <div className="flex-1 pr-4">
+                          <h3 className="font-bold text-amber-900 text-sm mb-1">{item.name}</h3>
+                          <p className="text-xs text-amber-700/80 mb-1">${item.price} each • {item.unit}</p>
+                          <p className="text-xs text-amber-700/70">Available: {maxAvailable} {item.unit}</p>
                         </div>
-                        <div className="flex items-center space-x-3">
-                          <div className="flex items-center space-x-2 bg-white rounded-xl p-1 border border-gray-200">
+                        <div className="flex items-center space-x-2">
+                          <div className="flex items-center space-x-1 bg-white rounded-md p-0.5 border border-amber-200">
                             <button
                               onClick={() => updateCartQuantity(item.itemId, item.quantity - 1)}
-                              className="w-8 h-8 hover:bg-gray-100 rounded-lg flex items-center justify-center text-sm font-bold text-gray-600"
+                              className="w-6 h-6 hover:bg-amber-50 rounded-sm flex items-center justify-center text-amber-800"
                             >
-                              −
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                              </svg>
                             </button>
-                            <span className="w-8 text-center font-bold text-gray-900">{item.quantity}</span>
+                            <span className="w-6 text-center font-medium text-amber-900 text-sm">{item.quantity}</span>
                             <button
                               onClick={() => {
                                 if (item.quantity < maxAvailable) {
@@ -717,17 +766,21 @@ const UserShop = () => {
                                   alert(`Cannot add more. Only ${maxAvailable} ${item.unit} available`);
                                 }
                               }}
-                              className="w-8 h-8 hover:bg-gray-100 rounded-lg flex items-center justify-center text-sm font-bold text-gray-600"
+                              className="w-6 h-6 hover:bg-amber-50 rounded-sm flex items-center justify-center text-amber-800"
                               disabled={item.quantity >= maxAvailable}
                             >
-                              +
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                              </svg>
                             </button>
                           </div>
                           <button
                             onClick={() => removeFromCart(item.itemId)}
-                            className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors duration-200"
+                            className="p-1 text-red-600 hover:bg-red-50 rounded-sm transition-colors duration-200"
                           >
-                            🗑️
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
                           </button>
                         </div>
                       </div>
@@ -739,22 +792,32 @@ const UserShop = () => {
 
             {/* Cart Footer */}
             {cart.length > 0 && (
-              <div className="p-6 border-t border-gray-200/50 bg-gradient-to-r from-gray-50/50 to-gray-100/50">
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-2xl font-bold text-gray-900">Total: ${getCartTotal().toFixed(2)}</span>
+              <div className="p-4 border-t border-amber-100 bg-amber-50">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-lg font-bold text-amber-900">Total: ${getCartTotal().toFixed(2)}</span>
                 </div>
-                <div className="flex space-x-3">
+                <div className="flex space-x-2">
                   <button
                     onClick={clearCart}
-                    className="flex-1 py-3 px-6 border-2 border-gray-300 text-gray-700 rounded-2xl hover:bg-gray-50 transition-all duration-200 font-semibold"
+                    className="flex-1 py-2 px-4 border border-amber-200 text-amber-800 rounded-md hover:bg-amber-100 transition-all duration-200 font-medium text-sm"
                   >
-                    🗑️ Clear Cart
+                    <span className="flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                      Clear Cart
+                    </span>
                   </button>
                   <button
                     onClick={placeOrder}
-                    className="flex-1 py-3 px-6 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white rounded-2xl transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                    className="flex-1 py-2 px-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-md hover:from-amber-600 hover:to-orange-700 transition-all duration-200 font-medium text-sm"
                   >
-                    ✅ Place Order
+                    <span className="flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      Place Order
+                    </span>
                   </button>
                 </div>
               </div>

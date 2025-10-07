@@ -2,7 +2,7 @@ const Distribution = require("../../Models/PlantationMonitoringReporting/Fertili
 const LandPlot = require("../../Models/PlantationMonitoringReporting/LandPlots/model");
 const Assignment = require("../../Models/PlantationMonitoringReporting/FarmerAssignment/model");
 
-// 📌 Get all distributions (populate farmer + plot info)
+//  Get all distributions (populate farmer + plot info)
 exports.getDistributions = async (req, res) => {
   try {
     const data = await Distribution.find().sort({ createdAt: -1 });
@@ -27,7 +27,7 @@ exports.getDistributions = async (req, res) => {
   }
 };
 
-// 📌 Get single distribution
+//  Get single distribution
 exports.getDistribution = async (req, res) => {
   try {
     const record = await Distribution.findById(req.params.id);
@@ -48,7 +48,7 @@ exports.getDistribution = async (req, res) => {
   }
 };
 
-// 📌 Add new distribution
+//  Add new distribution
 exports.addDistribution = async (req, res) => {
   try {
     const plot = await LandPlot.findOne({ plotid: req.body.plotid });
@@ -60,7 +60,7 @@ exports.addDistribution = async (req, res) => {
 
     const assignment = await Assignment.findOne({
       plotid: req.body.plotid,
-      farmerId: req.body.farmerId, // ✅ farmer must match
+      farmerId: req.body.farmerId, //  farmer must match
     });
     if (!assignment) {
       return res
@@ -83,7 +83,7 @@ exports.addDistribution = async (req, res) => {
   }
 };
 
-// 📌 Update distribution
+//  Update distribution
 exports.updateDistribution = async (req, res) => {
   try {
     const updateData = { ...req.body };
@@ -125,7 +125,7 @@ exports.updateDistribution = async (req, res) => {
   }
 };
 
-// 📌 Delete distribution
+//  Delete distribution
 exports.deleteDistribution = async (req, res) => {
   try {
     const deleted = await Distribution.findByIdAndDelete(req.params.id);

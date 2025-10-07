@@ -62,19 +62,19 @@ exports.addBatch = async (req, res) => {
   try {
     const { plotid, harvestDate, weightKg, status } = req.body;
 
-    // ✅ Check if plot exists
+    //  Check if plot exists
     const plot = await LandPlot.findOne({ plotid });
     if (!plot) {
       return res.status(400).json({ error: "Invalid Plot ID – plot does not exist" });
     }
 
-    // ✅ Find farmer assigned to this plot
+    //  Find farmer assigned to this plot
     const assignment = await FarmerAssignment.findOne({ plotid });
     if (!assignment) {
       return res.status(400).json({ error: "No farmer assigned to this plot" });
     }
 
-    // ✅ Generate next Harvest ID with prefix HB###
+    //  Generate next Harvest ID with prefix HB###
     const lastBatch = await HarvestBatch.findOne().sort({ createdAt: -1 });
     let nextId = "HB001";
     if (lastBatch && lastBatch.harvestId) {
@@ -83,7 +83,7 @@ exports.addBatch = async (req, res) => {
       nextId = `HB${String(newNum).padStart(3, "0")}`;
     }
 
-    // ✅ Create new batch
+    //  Create new batch
     const doc = new HarvestBatch({
       harvestId: nextId,
       plotid,

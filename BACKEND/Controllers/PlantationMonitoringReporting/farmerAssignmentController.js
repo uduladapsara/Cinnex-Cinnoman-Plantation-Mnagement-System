@@ -25,7 +25,7 @@ exports.addAssignment = async (req, res) => {
   try {
     const { farmerId, farmerName, plotid, assignedDate } = req.body;
 
-    // ✅ Check if plot exists
+    //  Check if plot exists
     const existingPlot = await LandPlot.findOne({ plotid });
     if (!existingPlot) {
       return res.status(400).json({ error: "Invalid Plot ID – plot does not exist" });
